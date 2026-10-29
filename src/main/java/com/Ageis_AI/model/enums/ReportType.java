@@ -1,0 +1,10 @@
+package com.Ageis_AI.model.enums;
+
+public enum ReportType {
+    DAILY_SUMMARY,
+    THREAT_ANALYSIS,
+    INCIDENT_SUMMARY,
+    HONEYPOT_ATTACK_REPORT,
+    VULNERABILITY_ASSESSMENT,
+    NETWORK_ACTIVITY
+}

@@ -1,0 +1,13 @@
+# ==============================================================================
+# AegisAI Test Configuration (Zero hardcoded secrets)
+# ==============================================================================
+aegis:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:}
+      expiration-ms: 86400000
+  network:
+    capture-enabled: false
+    simulation-mode: true
+  kafka:
+    enabled: false

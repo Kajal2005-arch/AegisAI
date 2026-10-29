@@ -1,0 +1,28 @@
+{
+    "dataset": "CICIDS2017",
+    "n_selected_features": 20,
+    "training_cv_f1": 0.9878777430307807,
+    "optimization_runtime_seconds": 33.40859031677246,
+    "selected_features": [
+        "Flow IAT Max",
+        "Idle Max",
+        "Flow Duration",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Idle Min",
+        "Bwd IAT Max",
+        "Idle Mean",
+        "Fwd IAT Std",
+        "Active Std",
+        "Flow Bytes/s",
+        "Total Backward Packets",
+        "Packet Length Mean",
+        "RST Flag Count",
+        "Bwd IAT Min",
+        "Fwd IAT Mean",
+        "Fwd IAT Min",
+        "Destination Port",
+        "PSH Flag Count"
+    ]
+}

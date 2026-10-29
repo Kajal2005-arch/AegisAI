@@ -1,0 +1,107 @@
+{
+    "Random Forest": {
+        "model_name": "Random Forest",
+        "feature_count": 68,
+        "accuracy": 0.998,
+        "precision": 0.998,
+        "recall": 0.998,
+        "f1_score": 0.998,
+        "roc_auc": 0.9999420000000001,
+        "fpr": 0.002,
+        "fnr": 0.002,
+        "confusion_matrix": {
+            "tn": 998,
+            "fp": 2,
+            "fn": 2,
+            "tp": 998
+        },
+        "training_time_seconds": 0.2361769676208496,
+        "inference_latency_us_per_sample": 15.749812126159668,
+        "inference_latency_ms_per_sample": 0.015749812126159668,
+        "saved_model_file": "random_forest_cicids2017.pkl"
+    },
+    "XGBoost": {
+        "model_name": "XGBoost",
+        "feature_count": 68,
+        "accuracy": 0.9985,
+        "precision": 0.998998998998999,
+        "recall": 0.998,
+        "f1_score": 0.9984992496248124,
+        "roc_auc": 0.999964,
+        "fpr": 0.001,
+        "fnr": 0.002,
+        "confusion_matrix": {
+            "tn": 999,
+            "fp": 1,
+            "fn": 2,
+            "tp": 998
+        },
+        "training_time_seconds": 2.8545100688934326,
+        "inference_latency_us_per_sample": 3.453493118286133,
+        "inference_latency_ms_per_sample": 0.003453493118286133,
+        "saved_model_file": "xgboost_cicids2017.pkl"
+    },
+    "LightGBM": {
+        "model_name": "LightGBM",
+        "feature_count": 68,
+        "accuracy": 0.9985,
+        "precision": 0.998998998998999,
+        "recall": 0.998,
+        "f1_score": 0.9984992496248124,
+        "roc_auc": 0.999948,
+        "fpr": 0.001,
+        "fnr": 0.002,
+        "confusion_matrix": {
+            "tn": 999,
+            "fp": 1,
+            "fn": 2,
+            "tp": 998
+        },
+        "training_time_seconds": 0.3631002902984619,
+        "inference_latency_us_per_sample": 3.0319690704345703,
+        "inference_latency_ms_per_sample": 0.0030319690704345703,
+        "saved_model_file": "lightgbm_cicids2017.pkl"
+    },
+    "RF + XGBoost Soft Voting": {
+        "model_name": "RF + XGBoost Soft Voting",
+        "feature_count": 68,
+        "accuracy": 0.9985,
+        "precision": 0.998998998998999,
+        "recall": 0.998,
+        "f1_score": 0.9984992496248124,
+        "roc_auc": 0.9999469999999999,
+        "fpr": 0.001,
+        "fnr": 0.002,
+        "confusion_matrix": {
+            "tn": 999,
+            "fp": 1,
+            "fn": 2,
+            "tp": 998
+        },
+        "training_time_seconds": 0.43993377685546875,
+        "inference_latency_us_per_sample": 14.898419380187988,
+        "inference_latency_ms_per_sample": 0.014898419380187988,
+        "saved_model_file": "rf_xgb_ensemble_cicids2017.pkl"
+    },
+    "ACO + RF-XGB Ensemble": {
+        "model_name": "ACO + RF-XGB Ensemble",
+        "feature_count": 20,
+        "accuracy": 0.9965,
+        "precision": 0.9950149551345963,
+        "recall": 0.998,
+        "f1_score": 0.9965052421367948,
+        "roc_auc": 0.999959,
+        "fpr": 0.005,
+        "fnr": 0.002,
+        "confusion_matrix": {
+            "tn": 995,
+            "fp": 5,
+            "fn": 2,
+            "tp": 998
+        },
+        "training_time_seconds": 0.2815876007080078,
+        "inference_latency_us_per_sample": 17.877697944641113,
+        "inference_latency_ms_per_sample": 0.017877697944641113,
+        "saved_model_file": "aco_ensemble_cicids2017.pkl"
+    }
+}

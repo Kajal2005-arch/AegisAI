@@ -1,0 +1,651 @@
+{
+    "analysis_metadata": {
+        "unsw_total_features": 42,
+        "cicids_total_features": 68,
+        "direct_semantic_matches_count": 8,
+        "approximate_semantic_matches_count": 4,
+        "unsw_excluded_features_count": 30,
+        "cicids_excluded_features_count": 56,
+        "proposed_direct_feature_count": 8,
+        "proposed_expanded_feature_count": 12
+    },
+    "recommendation": {
+        "verdict": "Cross-dataset evaluation is technically feasible with a restricted 8-to-12 basic flow feature subset, but comes with significant scientific limitations.",
+        "detailed_recommendation": "Cross-dataset evaluation is feasible on a restricted 8-feature core (or 12-feature extended) common flow representation. However, cross-dataset transfer will experience substantial domain shift and performance degradation because >70% of predictive features in UNSW-NB15 (connection neighborhood counters, Bro TCP state machines) and >80% of features in CICIDS2017 (statistical dispersion, flag counts, active/idle timers) have no counterpart in the other dataset.",
+        "is_feasible": true
+    },
+    "direct_semantic_matches": [
+        {
+            "unsw_feature": "dur",
+            "cicids_feature": "Flow Duration",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "seconds",
+            "unit_cicids": "microseconds",
+            "transformation_required": "Multiply UNSW 'dur' by 1e6 (or divide CICIDS by 1e6) to align seconds to microseconds",
+            "decision": "INCLUDE",
+            "justification": "Both quantify the total duration of the bidirectional network flow from initial SYN/packet to flow termination."
+        },
+        {
+            "unsw_feature": "spkts",
+            "cicids_feature": "Total Fwd Packets",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "packet count",
+            "unit_cicids": "packet count",
+            "transformation_required": "None (identical integer count)",
+            "decision": "INCLUDE",
+            "justification": "Exact count of packets transmitted from source/initiator to destination/responder."
+        },
+        {
+            "unsw_feature": "dpkts",
+            "cicids_feature": "Total Backward Packets",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "packet count",
+            "unit_cicids": "packet count",
+            "transformation_required": "None (identical integer count)",
+            "decision": "INCLUDE",
+            "justification": "Exact count of packets transmitted from destination/responder back to source/initiator."
+        },
+        {
+            "unsw_feature": "sbytes",
+            "cicids_feature": "Total Length of Fwd Packets",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "bytes",
+            "unit_cicids": "bytes",
+            "transformation_required": "None (identical byte volume)",
+            "decision": "INCLUDE",
+            "justification": "Total cumulative payload and packet length transmitted in the forward direction."
+        },
+        {
+            "unsw_feature": "dbytes",
+            "cicids_feature": "Total Length of Bwd Packets",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "bytes",
+            "unit_cicids": "bytes",
+            "transformation_required": "None (identical byte volume)",
+            "decision": "INCLUDE",
+            "justification": "Total cumulative payload and packet length transmitted in the backward direction."
+        },
+        {
+            "unsw_feature": "smean",
+            "cicids_feature": "Fwd Packet Length Mean",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "bytes",
+            "unit_cicids": "bytes",
+            "transformation_required": "None (identical mean byte calculation: sbytes / spkts)",
+            "decision": "INCLUDE",
+            "justification": "Arithmetic mean of forward packet sizes."
+        },
+        {
+            "unsw_feature": "dmean",
+            "cicids_feature": "Bwd Packet Length Mean",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "bytes",
+            "unit_cicids": "bytes",
+            "transformation_required": "None (identical mean byte calculation: dbytes / dpkts)",
+            "decision": "INCLUDE",
+            "justification": "Arithmetic mean of backward packet sizes."
+        },
+        {
+            "unsw_feature": "rate",
+            "cicids_feature": "Flow Packets/s",
+            "mapping_type": "Direct Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "packets/sec",
+            "unit_cicids": "packets/sec",
+            "transformation_required": "None (both represent (spkts + dpkts) / duration)",
+            "decision": "INCLUDE",
+            "justification": "Aggregate packet transmission rate per second across the bidirectional flow."
+        }
+    ],
+    "approximate_semantic_matches": [
+        {
+            "unsw_feature": "sinpkt",
+            "cicids_feature": "Fwd IAT Mean",
+            "mapping_type": "Approximate Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "milliseconds",
+            "unit_cicids": "microseconds",
+            "transformation_required": "Multiply UNSW 'sinpkt' by 1000 to convert ms to microseconds",
+            "decision": "INCLUDE_WITH_RESERVATION",
+            "justification": "Both compute mean inter-arrival time of forward packets, though Argus (UNSW) and CICFlowMeter (CICIDS) use slightly different timestamp precision and subflow reset thresholds."
+        },
+        {
+            "unsw_feature": "dinpkt",
+            "cicids_feature": "Bwd IAT Mean",
+            "mapping_type": "Approximate Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "milliseconds",
+            "unit_cicids": "microseconds",
+            "transformation_required": "Multiply UNSW 'dinpkt' by 1000 to convert ms to microseconds",
+            "decision": "INCLUDE_WITH_RESERVATION",
+            "justification": "Both compute mean inter-arrival time of backward packets with scale discrepancy (ms vs us)."
+        },
+        {
+            "unsw_feature": "swin",
+            "cicids_feature": "Init_Win_bytes_forward",
+            "mapping_type": "Approximate Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "bytes / TCP window scale",
+            "unit_cicids": "bytes",
+            "transformation_required": "Standardization required due to differences in TCP window scaling multiplier handling",
+            "decision": "INCLUDE_WITH_RESERVATION",
+            "justification": "Both capture initial TCP advertising window buffer size in forward SYN/handshake packets, but handling of window scale option differs between Bro and CICFlowMeter."
+        },
+        {
+            "unsw_feature": "dwin",
+            "cicids_feature": "Init_Win_bytes_backward",
+            "mapping_type": "Approximate Semantic Match",
+            "semantics_comparable": true,
+            "unit_unsw": "bytes / TCP window scale",
+            "unit_cicids": "bytes",
+            "transformation_required": "Standardization required due to differences in TCP window scaling multiplier handling",
+            "decision": "INCLUDE_WITH_RESERVATION",
+            "justification": "Both capture initial TCP advertising window buffer size in backward SYN-ACK handshake packets."
+        }
+    ],
+    "proposed_common_feature_subset_direct_8": [
+        {
+            "canonical_name": "dur",
+            "unsw_name": "dur",
+            "cicids_name": "Flow Duration",
+            "unit": "seconds",
+            "transformation": "Multiply UNSW 'dur' by 1e6 (or divide CICIDS by 1e6) to align seconds to microseconds"
+        },
+        {
+            "canonical_name": "spkts",
+            "unsw_name": "spkts",
+            "cicids_name": "Total Fwd Packets",
+            "unit": "packet count",
+            "transformation": "None (identical integer count)"
+        },
+        {
+            "canonical_name": "dpkts",
+            "unsw_name": "dpkts",
+            "cicids_name": "Total Backward Packets",
+            "unit": "packet count",
+            "transformation": "None (identical integer count)"
+        },
+        {
+            "canonical_name": "sbytes",
+            "unsw_name": "sbytes",
+            "cicids_name": "Total Length of Fwd Packets",
+            "unit": "bytes",
+            "transformation": "None (identical byte volume)"
+        },
+        {
+            "canonical_name": "dbytes",
+            "unsw_name": "dbytes",
+            "cicids_name": "Total Length of Bwd Packets",
+            "unit": "bytes",
+            "transformation": "None (identical byte volume)"
+        },
+        {
+            "canonical_name": "smean",
+            "unsw_name": "smean",
+            "cicids_name": "Fwd Packet Length Mean",
+            "unit": "bytes",
+            "transformation": "None (identical mean byte calculation: sbytes / spkts)"
+        },
+        {
+            "canonical_name": "dmean",
+            "unsw_name": "dmean",
+            "cicids_name": "Bwd Packet Length Mean",
+            "unit": "bytes",
+            "transformation": "None (identical mean byte calculation: dbytes / dpkts)"
+        },
+        {
+            "canonical_name": "rate",
+            "unsw_name": "rate",
+            "cicids_name": "Flow Packets/s",
+            "unit": "packets/sec",
+            "transformation": "None (both represent (spkts + dpkts) / duration)"
+        }
+    ],
+    "proposed_common_feature_subset_expanded_12": [
+        {
+            "canonical_name": "dur",
+            "unsw_name": "dur",
+            "cicids_name": "Flow Duration",
+            "unit": "seconds",
+            "transformation": "Multiply UNSW 'dur' by 1e6 (or divide CICIDS by 1e6) to align seconds to microseconds"
+        },
+        {
+            "canonical_name": "spkts",
+            "unsw_name": "spkts",
+            "cicids_name": "Total Fwd Packets",
+            "unit": "packet count",
+            "transformation": "None (identical integer count)"
+        },
+        {
+            "canonical_name": "dpkts",
+            "unsw_name": "dpkts",
+            "cicids_name": "Total Backward Packets",
+            "unit": "packet count",
+            "transformation": "None (identical integer count)"
+        },
+        {
+            "canonical_name": "sbytes",
+            "unsw_name": "sbytes",
+            "cicids_name": "Total Length of Fwd Packets",
+            "unit": "bytes",
+            "transformation": "None (identical byte volume)"
+        },
+        {
+            "canonical_name": "dbytes",
+            "unsw_name": "dbytes",
+            "cicids_name": "Total Length of Bwd Packets",
+            "unit": "bytes",
+            "transformation": "None (identical byte volume)"
+        },
+        {
+            "canonical_name": "smean",
+            "unsw_name": "smean",
+            "cicids_name": "Fwd Packet Length Mean",
+            "unit": "bytes",
+            "transformation": "None (identical mean byte calculation: sbytes / spkts)"
+        },
+        {
+            "canonical_name": "dmean",
+            "unsw_name": "dmean",
+            "cicids_name": "Bwd Packet Length Mean",
+            "unit": "bytes",
+            "transformation": "None (identical mean byte calculation: dbytes / dpkts)"
+        },
+        {
+            "canonical_name": "rate",
+            "unsw_name": "rate",
+            "cicids_name": "Flow Packets/s",
+            "unit": "packets/sec",
+            "transformation": "None (both represent (spkts + dpkts) / duration)"
+        },
+        {
+            "canonical_name": "sinpkt",
+            "unsw_name": "sinpkt",
+            "cicids_name": "Fwd IAT Mean",
+            "unit": "milliseconds",
+            "transformation": "Multiply UNSW 'sinpkt' by 1000 to convert ms to microseconds"
+        },
+        {
+            "canonical_name": "dinpkt",
+            "unsw_name": "dinpkt",
+            "cicids_name": "Bwd IAT Mean",
+            "unit": "milliseconds",
+            "transformation": "Multiply UNSW 'dinpkt' by 1000 to convert ms to microseconds"
+        },
+        {
+            "canonical_name": "swin",
+            "unsw_name": "swin",
+            "cicids_name": "Init_Win_bytes_forward",
+            "unit": "bytes / TCP window scale",
+            "transformation": "Standardization required due to differences in TCP window scaling multiplier handling"
+        },
+        {
+            "canonical_name": "dwin",
+            "unsw_name": "dwin",
+            "cicids_name": "Init_Win_bytes_backward",
+            "unit": "bytes / TCP window scale",
+            "transformation": "Standardization required due to differences in TCP window scaling multiplier handling"
+        }
+    ],
+    "unsw_excluded_features": [
+        {
+            "feature": "proto",
+            "reason": "Categorical network layer protocol extracted via Bro (tcp, udp, arp, ospf). CICIDS2017 partition only contains TCP/UDP without explicit categorical protocol column."
+        },
+        {
+            "feature": "service",
+            "reason": "Application service parsed via Bro/Zeek state machine (http, ftp, smtp, ssh, dns). Omitted in CICIDS2017 flow generator."
+        },
+        {
+            "feature": "state",
+            "reason": "TCP connection finite state machine indicators (CON, FIN, INT, REQ, RST) generated by Bro. Not captured by CICFlowMeter."
+        },
+        {
+            "feature": "sttl",
+            "reason": "Source IP Time-To-Live (TTL) header field. Omitted by CICFlowMeter."
+        },
+        {
+            "feature": "dttl",
+            "reason": "Destination IP Time-To-Live (TTL) header field. Omitted by CICFlowMeter."
+        },
+        {
+            "feature": "sload",
+            "reason": "Source bits per second. Incompatible with CICIDS which only provides aggregate Flow Bytes/s."
+        },
+        {
+            "feature": "dload",
+            "reason": "Destination bits per second. Incompatible with CICIDS which only provides aggregate Flow Bytes/s."
+        },
+        {
+            "feature": "sloss",
+            "reason": "Source packet loss / retransmission count computed by Bro. Not available in CICIDS2017."
+        },
+        {
+            "feature": "dloss",
+            "reason": "Destination packet loss / retransmission count computed by Bro. Not available in CICIDS2017."
+        },
+        {
+            "feature": "sjit",
+            "reason": "Source packet transit jitter in ms. Omitted in CICIDS2017."
+        },
+        {
+            "feature": "djit",
+            "reason": "Destination packet transit jitter in ms. Omitted in CICIDS2017."
+        },
+        {
+            "feature": "stcpb",
+            "reason": "Raw 32-bit source TCP base sequence number. Excluded as arbitrary integer identifier."
+        },
+        {
+            "feature": "dtcpb",
+            "reason": "Raw 32-bit destination TCP base sequence number. Excluded as arbitrary integer identifier."
+        },
+        {
+            "feature": "tcprtt",
+            "reason": "TCP handshake round-trip time. Omitted in CICIDS2017 flow statistics."
+        },
+        {
+            "feature": "synack",
+            "reason": "SYN to SYN-ACK delta time. Omitted in CICIDS2017 flow statistics."
+        },
+        {
+            "feature": "ackdat",
+            "reason": "SYN-ACK to ACK delta time. Omitted in CICIDS2017 flow statistics."
+        },
+        {
+            "feature": "trans_depth",
+            "reason": "HTTP request pipeline depth. Omitted in CICIDS2017."
+        },
+        {
+            "feature": "response_body_len",
+            "reason": "HTTP response content length in bytes. Omitted in CICIDS2017."
+        },
+        {
+            "feature": "ct_srv_src",
+            "reason": "100-connection temporal sliding-window neighborhood counter. CICFlowMeter only computes isolated flow statistics."
+        },
+        {
+            "feature": "ct_state_ttl",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_dst_ltm",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_src_dport_ltm",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_dst_sport_ltm",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_dst_src_ltm",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "is_ftp_login",
+            "reason": "Application layer authentication flag. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_ftp_cmd",
+            "reason": "Application layer command counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_flw_http_mthd",
+            "reason": "HTTP method counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_src_ltm",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "ct_srv_dst",
+            "reason": "100-connection temporal sliding-window neighborhood counter. Absent in CICIDS2017."
+        },
+        {
+            "feature": "is_sm_ips_ports",
+            "reason": "Source/destination IP/port equality binary indicator. Absent in CICIDS2017."
+        }
+    ],
+    "cicids_excluded_features": [
+        {
+            "feature": "Destination Port",
+            "reason": "Port number is excluded to avoid arbitrary categorical bias across network environments."
+        },
+        {
+            "feature": "Fwd Packet Length Max",
+            "reason": "Extreme forward packet length. UNSW only provides mean packet length (smean)."
+        },
+        {
+            "feature": "Fwd Packet Length Min",
+            "reason": "Extreme forward packet length. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd Packet Length Std",
+            "reason": "Forward packet length standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd Packet Length Max",
+            "reason": "Extreme backward packet length. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd Packet Length Min",
+            "reason": "Extreme backward packet length. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd Packet Length Std",
+            "reason": "Backward packet length standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Flow Bytes/s",
+            "reason": "Aggregate flow throughput in bytes/sec. UNSW only records directional load in bits/sec (sload, dload)."
+        },
+        {
+            "feature": "Flow IAT Mean",
+            "reason": "Aggregate bidirectional IAT. UNSW only computes directional inter-packet times (sinpkt, dinpkt)."
+        },
+        {
+            "feature": "Flow IAT Std",
+            "reason": "Bidirectional IAT standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Flow IAT Max",
+            "reason": "Maximum bidirectional IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Flow IAT Min",
+            "reason": "Minimum bidirectional IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd IAT Total",
+            "reason": "Cumulative forward IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd IAT Std",
+            "reason": "Forward IAT standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd IAT Max",
+            "reason": "Maximum forward IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd IAT Min",
+            "reason": "Minimum forward IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd IAT Total",
+            "reason": "Cumulative backward IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd IAT Std",
+            "reason": "Backward IAT standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd IAT Max",
+            "reason": "Maximum backward IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd IAT Min",
+            "reason": "Minimum backward IAT. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd PSH Flags",
+            "reason": "Forward PSH flag counter. UNSW does not provide per-flag counters."
+        },
+        {
+            "feature": "Fwd Header Length",
+            "reason": "Forward IP/TCP header size. Absent in UNSW."
+        },
+        {
+            "feature": "Bwd Header Length",
+            "reason": "Backward IP/TCP header size. Absent in UNSW."
+        },
+        {
+            "feature": "Fwd Packets/s",
+            "reason": "Directional forward packet rate. UNSW only records aggregate rate."
+        },
+        {
+            "feature": "Bwd Packets/s",
+            "reason": "Directional backward packet rate. UNSW only records aggregate rate."
+        },
+        {
+            "feature": "Min Packet Length",
+            "reason": "Minimum flow packet length. Absent in UNSW."
+        },
+        {
+            "feature": "Max Packet Length",
+            "reason": "Maximum flow packet length. Absent in UNSW."
+        },
+        {
+            "feature": "Packet Length Mean",
+            "reason": "Flow-wide mean packet length. UNSW splits directional means (smean, dmean)."
+        },
+        {
+            "feature": "Packet Length Std",
+            "reason": "Flow-wide packet length standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Packet Length Variance",
+            "reason": "Flow-wide packet length variance. Absent in UNSW."
+        },
+        {
+            "feature": "FIN Flag Count",
+            "reason": "Discrete FIN flag count. UNSW represents flags implicitly in Bro connection state."
+        },
+        {
+            "feature": "SYN Flag Count",
+            "reason": "Discrete SYN flag count. Absent in UNSW."
+        },
+        {
+            "feature": "RST Flag Count",
+            "reason": "Discrete RST flag count. Absent in UNSW."
+        },
+        {
+            "feature": "PSH Flag Count",
+            "reason": "Discrete PSH flag count. Absent in UNSW."
+        },
+        {
+            "feature": "ACK Flag Count",
+            "reason": "Discrete ACK flag count. Absent in UNSW."
+        },
+        {
+            "feature": "URG Flag Count",
+            "reason": "Discrete URG flag count. Absent in UNSW."
+        },
+        {
+            "feature": "ECE Flag Count",
+            "reason": "Discrete ECE flag count. Absent in UNSW."
+        },
+        {
+            "feature": "Down/Up Ratio",
+            "reason": "Download/upload ratio. Absent in UNSW."
+        },
+        {
+            "feature": "Average Packet Size",
+            "reason": "Average packet size across bidirectional flow. Absent in UNSW."
+        },
+        {
+            "feature": "Avg Fwd Segment Size",
+            "reason": "Duplicate alias of Fwd Packet Length Mean."
+        },
+        {
+            "feature": "Avg Bwd Segment Size",
+            "reason": "Duplicate alias of Bwd Packet Length Mean."
+        },
+        {
+            "feature": "Fwd Header Length.1",
+            "reason": "Duplicate header column."
+        },
+        {
+            "feature": "Subflow Fwd Packets",
+            "reason": "Subflow partition statistics. Absent in UNSW."
+        },
+        {
+            "feature": "Subflow Fwd Bytes",
+            "reason": "Subflow partition statistics. Absent in UNSW."
+        },
+        {
+            "feature": "Subflow Bwd Packets",
+            "reason": "Subflow partition statistics. Absent in UNSW."
+        },
+        {
+            "feature": "Subflow Bwd Bytes",
+            "reason": "Subflow partition statistics. Absent in UNSW."
+        },
+        {
+            "feature": "act_data_pkt_fwd",
+            "reason": "Count of forward packets with payload. Absent in UNSW."
+        },
+        {
+            "feature": "min_seg_size_forward",
+            "reason": "Minimum forward TCP segment size. Absent in UNSW."
+        },
+        {
+            "feature": "Active Mean",
+            "reason": "Active timer mean. Absent in UNSW."
+        },
+        {
+            "feature": "Active Std",
+            "reason": "Active timer standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Active Max",
+            "reason": "Active timer maximum. Absent in UNSW."
+        },
+        {
+            "feature": "Active Min",
+            "reason": "Active timer minimum. Absent in UNSW."
+        },
+        {
+            "feature": "Idle Mean",
+            "reason": "Idle timer mean. Absent in UNSW."
+        },
+        {
+            "feature": "Idle Std",
+            "reason": "Idle timer standard deviation. Absent in UNSW."
+        },
+        {
+            "feature": "Idle Max",
+            "reason": "Idle timer maximum. Absent in UNSW."
+        },
+        {
+            "feature": "Idle Min",
+            "reason": "Idle timer minimum. Absent in UNSW."
+        }
+    ],
+    "scientific_limitations_and_warnings": [
+        "Massive Information Reduction: Restricting UNSW-NB15 from 42 features to 8 features discards 81.0% of its feature space, notably the 10 sliding-window connection counters (ct_*) that capture scan/DoS neighborhood dynamics.",
+        "Extractor-Specific Semantic Divergence: UNSW-NB15 was generated via Argus and Bro/Zeek network analyzers, whereas CICIDS2017 was generated via CICFlowMeter. Their internal state machine heuristics, timeout definitions, and jitter estimators differ.",
+        "Unit & Scale Discrepancies: Duration (seconds vs microseconds) and IAT (milliseconds vs microseconds) require strict mathematical scaling prior to model ingestion to prevent artificial feature magnitude artifacts.",
+        "Attack Vector Discrepancy: UNSW-NB15 includes sophisticated evasion, shellcode, and backdoors, whereas CICIDS2017 focuses heavily on volumetric DoS and port scans. Models trained on basic flow features may not generalize across differing attack mechanisms."
+    ]
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AegisAI Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { background: #0B1F3A; color: #EAF4F4; font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+  h1 { color: #4FD1C5; }
+  h2 { color: #4FD1C5; border-bottom: 1px solid #1E3A5F; padding-bottom: 6px; }
+  .kpi-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .kpi-card {
+    background: #12294F; border-radius: 8px; padding: 16px 24px; flex: 1; min-width: 160px;
+    border: 1px solid #1E3A5F;
+  }
+  .kpi-card .value { font-size: 28px; font-weight: bold; color: #4FD1C5; }
+  .kpi-card .label { font-size: 13px; color: #9FB3C8; margin-top: 4px; }
+  .panel-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .panel { background: #12294F; border-radius: 8px; padding: 16px; flex: 1; min-width: 320px; border: 1px solid #1E3A5F; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1E3A5F; }
+  th { color: #9FB3C8; }
+  .severity-CRITICAL { color: #FF6B6B; font-weight: bold; }
+  .severity-HIGH { color: #FFA94D; }
+  .severity-MEDIUM { color: #FFD93D; }
+  canvas { max-height: 220px; }
+</style>
+</head>
+<body>
+
+<h1>🛡 AegisAI: Integrated Cyber Threat Detection Framework</h1>
+
+<div class="kpi-row" id="kpi-row">
+  <div class="kpi-card"><div class="value" id="kpi-threats">-</div><div class="label">ACTIVE THREATS</div></div>
+  <div class="kpi-card"><div class="value" id="kpi-vulns">-</div><div class="label">VULNERABILITIES FOUND</div></div>
+  <div class="kpi-card"><div class="value" id="kpi-malware">-</div><div class="label">MALWARE DETECTIONS</div></div>
+  <div class="kpi-card"><div class="value" id="kpi-packets">-</div><div class="label">PACKETS CAPTURED</div></div>
+</div>
+
+<div class="panel-row">
+  <div class="panel">
+    <h2>Recent Network Traffic</h2>
+    <table id="network-table">
+      <thead><tr><th>Source IP</th><th>Destination IP</th><th>Protocol</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Vulnerability Severity Breakdown</h2>
+    <canvas id="vulnChart"></canvas>
+  </div>
+</div>
+
+<br>
+
+<div class="panel-row">
+  <div class="panel">
+    <h2>Vulnerability Reports (CVE)</h2>
+    <table id="vuln-table">
+      <thead><tr><th>CVE ID</th><th>Severity</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Malware Detection Log</h2>
+    <table id="malware-table">
+      <thead><tr><th>File</th><th>YARA Result</th><th>VirusTotal</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<br>
+
+<div class="panel">
+  <h2>Correlated Threat Alerts</h2>
+  <table id="threats-table">
+    <thead><tr><th>Threat Type</th><th>Severity</th><th>Source IP</th><th>Destination IP</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+  // KPI cards
+  fetch('/api/summary').then(r => r.json()).then(data => {
+    document.getElementById('kpi-threats').innerText = data.active_threats;
+    document.getElementById('kpi-vulns').innerText = data.vulnerabilities;
+    document.getElementById('kpi-malware').innerText = data.malware_detections;
+    document.getElementById('kpi-packets').innerText = data.packets_captured;
+  });
+
+  // Network log table
+  fetch('/api/network_log').then(r => r.json()).then(rows => {
+    const tbody = document.querySelector('#network-table tbody');
+    rows.forEach(row => {
+      tbody.innerHTML += `<tr><td>${row.Source_IP}</td><td>${row.Destination_IP}</td><td>${row.Protocol}</td><td>${row.Status}</td></tr>`;
+    });
+  });
+
+  // Vulnerability table + chart
+  fetch('/api/vulnerabilities').then(r => r.json()).then(rows => {
+    const tbody = document.querySelector('#vuln-table tbody');
+    const severityCounts = {};
+    rows.forEach(row => {
+      tbody.innerHTML += `<tr><td>${row.CVE_ID}</td><td class="severity-${row.Severity}">${row.Severity}</td></tr>`;
+      severityCounts[row.Severity] = (severityCounts[row.Severity] || 0) + 1;
+    });
+
+    new Chart(document.getElementById('vulnChart'), {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(severityCounts),
+        datasets: [{ data: Object.values(severityCounts), backgroundColor: ['#FF6B6B', '#FFA94D', '#FFD93D', '#4FD1C5'] }]
+      },
+      options: { plugins: { legend: { labels: { color: '#EAF4F4' } } } }
+    });
+  });
+
+  // Malware table
+  fetch('/api/malware').then(r => r.json()).then(rows => {
+    const tbody = document.querySelector('#malware-table tbody');
+    rows.forEach(row => {
+      tbody.innerHTML += `<tr><td>${row.File_Name}</td><td>${row.YARA_Result}</td><td>${row.VirusTotal_Status}</td></tr>`;
+    });
+  });
+
+  // Threats table
+  fetch('/api/threats').then(r => r.json()).then(rows => {
+    const tbody = document.querySelector('#threats-table tbody');
+    rows.forEach(row => {
+      tbody.innerHTML += `<tr><td>${row.Threat_Type}</td><td class="severity-${row.Severity}">${row.Severity}</td><td>${row.Source_IP}</td><td>${row.Destination_IP}</td></tr>`;
+    });
+  });
+</script>
+
+</body>
+</html>

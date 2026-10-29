@@ -1,0 +1,253 @@
+{
+  "benchmark_dataset": "UNSW-NB15",
+  "timestamp": "2026-09-02 14:50:19",
+  "dataset_summary": {
+    "dataset_type": "UNSW_NB15",
+    "dataset_file": "UNSW_NB15_testing-set.csv",
+    "total_samples": 10000,
+    "normal_samples": 4494,
+    "attack_samples": 5506,
+    "feature_count": 42,
+    "feature_names": [
+      "dur",
+      "proto",
+      "service",
+      "state",
+      "spkts",
+      "dpkts",
+      "sbytes",
+      "dbytes",
+      "rate",
+      "sttl",
+      "dttl",
+      "sload",
+      "dload",
+      "sloss",
+      "dloss",
+      "sinpkt",
+      "dinpkt",
+      "sjit",
+      "djit",
+      "swin",
+      "stcpb",
+      "dtcpb",
+      "dwin",
+      "tcprtt",
+      "synack",
+      "ackdat",
+      "smean",
+      "dmean",
+      "trans_depth",
+      "response_body_len",
+      "ct_srv_src",
+      "ct_state_ttl",
+      "ct_dst_ltm",
+      "ct_src_dport_ltm",
+      "ct_dst_sport_ltm",
+      "ct_dst_src_ltm",
+      "is_ftp_login",
+      "ct_ftp_cmd",
+      "ct_flw_http_mthd",
+      "ct_src_ltm",
+      "ct_srv_dst",
+      "is_sm_ips_ports"
+    ],
+    "attack_categories": {
+      "Normal": 37000,
+      "Generic": 18871,
+      "Exploits": 11132,
+      "Fuzzers": 6062,
+      "DoS": 4089,
+      "Reconnaissance": 3496,
+      "Analysis": 677,
+      "Backdoor": 583,
+      "Shellcode": 378,
+      "Worms": 44
+    },
+    "test_split_ratio": 0.2
+  },
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "feature_count": 42,
+  "models": {
+    "XGBOOST": {
+      "model_name": "XGBoost",
+      "type_key": "XGBOOST",
+      "category": "Ensemble (Gradient Boosting)",
+      "description": "Gradient Boosted Decision Trees with regularized learning objective",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "eval_metric": "logloss",
+        "random_state": 42
+      },
+      "requires_scaling": false,
+      "model_file": "xgboost.pkl",
+      "accuracy": 0.968,
+      "precision": 0.9788,
+      "recall": 0.9628,
+      "f1_score": 0.9707,
+      "cv_f1_mean": 0.9696,
+      "training_time_seconds": 3.6619,
+      "inference_latency_ms": 0.0061,
+      "confusion_matrix": {
+        "true_negatives": 876,
+        "false_positives": 23,
+        "false_negatives": 41,
+        "true_positives": 1060
+      }
+    },
+    "RANDOM_FOREST": {
+      "model_name": "Random Forest",
+      "type_key": "RANDOM_FOREST",
+      "category": "Ensemble (Bagging)",
+      "description": "100 Decision Trees with Bootstrap Aggregation and feature sub-sampling",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "criterion": "gini",
+        "random_state": 42
+      },
+      "requires_scaling": false,
+      "model_file": "random_forest.pkl",
+      "accuracy": 0.95,
+      "precision": 0.9596,
+      "recall": 0.9491,
+      "f1_score": 0.9543,
+      "cv_f1_mean": 0.9575,
+      "training_time_seconds": 0.7348,
+      "inference_latency_ms": 0.0415,
+      "confusion_matrix": {
+        "true_negatives": 855,
+        "false_positives": 44,
+        "false_negatives": 56,
+        "true_positives": 1045
+      }
+    },
+    "RF_XGB_ENSEMBLE": {
+      "model_name": "RF + XGBoost Ensemble",
+      "type_key": "RF_XGB_ENSEMBLE",
+      "category": "Combined Ensemble (Soft Voting)",
+      "description": "Soft Voting probability fusion: P(y=1) = 0.5*P_RF + 0.5*P_XGB",
+      "hyperparameters": {
+        "voting": "soft",
+        "weights": [
+          1,
+          1
+        ],
+        "base_estimators": [
+          "Random Forest (100 trees)",
+          "XGBoost (100 estimators)"
+        ]
+      },
+      "requires_scaling": false,
+      "model_file": "rf_xgb_ensemble.pkl",
+      "accuracy": 0.9635,
+      "precision": 0.9742,
+      "recall": 0.9591,
+      "f1_score": 0.9666,
+      "cv_f1_mean": 0.9667,
+      "training_time_seconds": 6.9635,
+      "inference_latency_ms": 0.0471,
+      "confusion_matrix": {
+        "true_negatives": 871,
+        "false_positives": 28,
+        "false_negatives": 45,
+        "true_positives": 1056
+      }
+    },
+    "DECISION_TREE": {
+      "model_name": "Decision Tree",
+      "type_key": "DECISION_TREE",
+      "category": "Baseline (Single Tree)",
+      "description": "Single CART Decision Tree with Gini impurity splitting",
+      "hyperparameters": {
+        "max_depth": 12,
+        "criterion": "gini",
+        "random_state": 42
+      },
+      "requires_scaling": false,
+      "model_file": "decision_tree.pkl",
+      "accuracy": 0.956,
+      "precision": 0.9668,
+      "recall": 0.9528,
+      "f1_score": 0.9597,
+      "cv_f1_mean": 0.9446,
+      "training_time_seconds": 0.2096,
+      "inference_latency_ms": 0.0042,
+      "confusion_matrix": {
+        "true_negatives": 863,
+        "false_positives": 36,
+        "false_negatives": 52,
+        "true_positives": 1049
+      }
+    },
+    "MLP": {
+      "model_name": "MLP Neural Network",
+      "type_key": "MLP",
+      "category": "Baseline (Neural Network)",
+      "description": "Multi-Layer Perceptron (2 Hidden Layers: 64 & 32 ReLU neurons)",
+      "hyperparameters": {
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "activation": "relu",
+        "solver": "adam",
+        "max_iter": 500,
+        "random_state": 42
+      },
+      "requires_scaling": true,
+      "model_file": "mlp.pkl",
+      "accuracy": 0.954,
+      "precision": 0.9711,
+      "recall": 0.9446,
+      "f1_score": 0.9576,
+      "cv_f1_mean": 0.9536,
+      "training_time_seconds": 14.0429,
+      "inference_latency_ms": 0.0063,
+      "confusion_matrix": {
+        "true_negatives": 868,
+        "false_positives": 31,
+        "false_negatives": 61,
+        "true_positives": 1040
+      }
+    },
+    "SVM": {
+      "model_name": "Support Vector Machine (SVM)",
+      "type_key": "SVM",
+      "category": "Baseline (Kernel Method)",
+      "description": "RBF Kernel Support Vector Machine with Standardized Features",
+      "hyperparameters": {
+        "kernel": "rbf",
+        "C": 1.0,
+        "probability": true,
+        "max_iter": 3000,
+        "random_state": 42
+      },
+      "requires_scaling": true,
+      "model_file": "svm.pkl",
+      "accuracy": 0.8985,
+      "precision": 0.9196,
+      "recall": 0.8937,
+      "f1_score": 0.9065,
+      "cv_f1_mean": 0.9118,
+      "training_time_seconds": 18.3648,
+      "inference_latency_ms": 0.5176,
+      "confusion_matrix": {
+        "true_negatives": 813,
+        "false_positives": 86,
+        "false_negatives": 117,
+        "true_positives": 984
+      }
+    }
+  },
+  "best_model": {
+    "model_name": "XGBoost",
+    "type_key": "XGBOOST",
+    "f1_score": 0.9707,
+    "recall": 0.9628,
+    "selection_rationale": "Ranked highest in F1-score and attack detection recall on UNSW-NB15 under the evaluated configuration."
+  }
+}

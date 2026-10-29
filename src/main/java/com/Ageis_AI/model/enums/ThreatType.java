@@ -1,0 +1,13 @@
+package com.Ageis_AI.model.enums;
+
+public enum ThreatType {
+    PORT_SCAN,
+    BRUTE_FORCE,
+    HONEYPOT_INTERACTION,
+    ANOMALOUS_TRAFFIC,
+    SUSPICIOUS_PORT,
+    EXCESSIVE_REQUESTS,
+    MALWARE_SIGNATURE,
+    KNOWN_MALICIOUS_IP,
+    DDOS_SUSPECT
+}

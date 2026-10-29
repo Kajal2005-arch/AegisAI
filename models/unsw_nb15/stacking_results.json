@@ -1,0 +1,41 @@
+{
+  "experiment_name": "Stacking Ensemble (RF + XGBoost + LightGBM -> Logistic Regression)",
+  "timestamp": "2026-09-05 10:59:09",
+  "dataset": "UNSW-NB15",
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "feature_count": 42,
+  "level_0_base_learners": [
+    "Random Forest (100 trees, max_depth=12)",
+    "XGBoost (100 estimators, max_depth=6, lr=0.1)",
+    "LightGBM (100 estimators, max_depth=6, lr=0.1)"
+  ],
+  "level_1_meta_learner": "LogisticRegression(C=1.0, max_iter=1000, random_state=42)",
+  "cross_validation_strategy": "5-Fold Stratified Out-of-Fold (OOF) on Training Set",
+  "meta_learner_parameters": {
+    "intercept": -4.432814848909519,
+    "coefficients": [
+      2.460359839990741,
+      3.394522604989063,
+      3.378306774357122
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.9685,
+    "precision": 0.9761,
+    "recall": 0.9664,
+    "f1_score": 0.9712,
+    "roc_auc": 0.9952,
+    "cv_f1_mean": 0.9693,
+    "fpr": 0.0289,
+    "fnr": 0.0336,
+    "training_time_seconds": 15.1393,
+    "inference_latency_ms": 0.0913,
+    "confusion_matrix": {
+      "true_negatives": 873,
+      "false_positives": 26,
+      "false_negatives": 37,
+      "true_positives": 1064
+    }
+  }
+}

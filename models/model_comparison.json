@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-08-28 13:11:28",
+  "dataset": {
+    "total_samples": 1000,
+    "normal_samples": 506,
+    "attack_samples": 494,
+    "features": [
+      "packet_size",
+      "protocol",
+      "duration",
+      "frequency"
+    ],
+    "target": "label",
+    "test_split_ratio": 0.2
+  },
+  "models": {
+    "RANDOM_FOREST": {
+      "model_name": "Random Forest",
+      "type_key": "RANDOM_FOREST",
+      "description": "Ensemble of 100 Decision Trees with bootstrap bagging (Baseline)",
+      "requires_scaling": false,
+      "model_file": "random_forest.pkl",
+      "accuracy": 0.86,
+      "precision": 0.8257,
+      "recall": 0.9091,
+      "f1_score": 0.8654,
+      "cv_f1_mean": 0.8681,
+      "training_time_seconds": 0.2024,
+      "inference_latency_ms": 0.0351,
+      "confusion_matrix": {
+        "true_negatives": 82,
+        "false_positives": 19,
+        "false_negatives": 9,
+        "true_positives": 90
+      }
+    },
+    "DECISION_TREE": {
+      "model_name": "Decision Tree",
+      "type_key": "DECISION_TREE",
+      "description": "Single CART Decision Tree with Gini impurity splitting",
+      "requires_scaling": false,
+      "model_file": "decision_tree.pkl",
+      "accuracy": 0.845,
+      "precision": 0.84,
+      "recall": 0.8485,
+      "f1_score": 0.8442,
+      "cv_f1_mean": 0.8437,
+      "training_time_seconds": 0.0032,
+      "inference_latency_ms": 0.004,
+      "confusion_matrix": {
+        "true_negatives": 85,
+        "false_positives": 16,
+        "false_negatives": 15,
+        "true_positives": 84
+      }
+    },
+    "SVM": {
+      "model_name": "Support Vector Machine (SVM)",
+      "type_key": "SVM",
+      "description": "Radial Basis Function (RBF) Kernel SVM with probability calibration",
+      "requires_scaling": true,
+      "model_file": "svm.pkl",
+      "accuracy": 0.845,
+      "precision": 0.8148,
+      "recall": 0.8889,
+      "f1_score": 0.8502,
+      "cv_f1_mean": 0.8543,
+      "training_time_seconds": 0.0402,
+      "inference_latency_ms": 0.0229,
+      "confusion_matrix": {
+        "true_negatives": 81,
+        "false_positives": 20,
+        "false_negatives": 11,
+        "true_positives": 88
+      }
+    },
+    "XGBOOST": {
+      "model_name": "XGBoost",
+      "type_key": "XGBOOST",
+      "description": "Extreme Gradient Boosted Trees with regularized objective",
+      "requires_scaling": false,
+      "model_file": "xgboost.pkl",
+      "accuracy": 0.85,
+      "precision": 0.835,
+      "recall": 0.8687,
+      "f1_score": 0.8515,
+      "cv_f1_mean": 0.8561,
+      "training_time_seconds": 5.2588,
+      "inference_latency_ms": 0.0355,
+      "confusion_matrix": {
+        "true_negatives": 84,
+        "false_positives": 17,
+        "false_negatives": 13,
+        "true_positives": 86
+      }
+    },
+    "MLP": {
+      "model_name": "MLP Neural Network",
+      "type_key": "MLP",
+      "description": "Multi-Layer Perceptron (2 Hidden Layers: 64 & 32 ReLU neurons)",
+      "requires_scaling": true,
+      "model_file": "mlp.pkl",
+      "accuracy": 0.835,
+      "precision": 0.7946,
+      "recall": 0.899,
+      "f1_score": 0.8436,
+      "cv_f1_mean": 0.8474,
+      "training_time_seconds": 1.839,
+      "inference_latency_ms": 0.0029,
+      "confusion_matrix": {
+        "true_negatives": 78,
+        "false_positives": 23,
+        "false_negatives": 10,
+        "true_positives": 89
+      }
+    }
+  },
+  "best_model": {
+    "model_name": "Random Forest",
+    "type_key": "RANDOM_FOREST",
+    "f1_score": 0.8654,
+    "recall": 0.9091,
+    "selection_rationale": "Selected based on highest F1-score and maximum intrusion detection Recall."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "experiment_name": "3-Model Soft Voting Ensemble (Random Forest + XGBoost + LightGBM)",
+  "timestamp": "2026-09-05 10:52:20",
+  "dataset": "UNSW-NB15",
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "feature_count": 42,
+  "ensemble_architecture": "VotingClassifier(voting='soft', weights=[1, 1, 1])",
+  "constituent_models": [
+    "Random Forest (100 trees, max_depth=12)",
+    "XGBoost (100 estimators, max_depth=6, lr=0.1)",
+    "LightGBM (100 estimators, max_depth=6, lr=0.1)"
+  ],
+  "metrics": {
+    "accuracy": 0.9675,
+    "precision": 0.9779,
+    "recall": 0.9628,
+    "f1_score": 0.9703,
+    "roc_auc": 0.9951,
+    "cv_f1_mean": 0.9683,
+    "training_time_seconds": 8.5499,
+    "inference_latency_ms": 0.0335,
+    "confusion_matrix": {
+      "true_negatives": 875,
+      "false_positives": 24,
+      "false_negatives": 41,
+      "true_positives": 1060
+    }
+  }
+}

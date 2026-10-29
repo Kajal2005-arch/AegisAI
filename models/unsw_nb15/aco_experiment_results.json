@@ -1,0 +1,83 @@
+{
+  "experiment_name": "ACO-Enhanced RF + XGBoost Soft Voting Offline Evaluation",
+  "timestamp": "2026-09-05 09:47:14",
+  "dataset": "UNSW-NB15",
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "feature_selection_method": "Ant Colony Optimization (ACO)",
+  "feature_count_before": 42,
+  "feature_count_after": 20,
+  "feature_reduction_percentage": 52.38,
+  "selected_feature_names": [
+    "dur",
+    "service",
+    "spkts",
+    "sbytes",
+    "sttl",
+    "dttl",
+    "dload",
+    "sinpkt",
+    "dinpkt",
+    "swin",
+    "dwin",
+    "smean",
+    "dmean",
+    "ct_state_ttl",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst"
+  ],
+  "baseline_model_42_features": {
+    "model_name": "RF + XGBoost Soft Voting Ensemble (42 Features)",
+    "accuracy": 0.9635,
+    "precision": 0.9742,
+    "recall": 0.9591,
+    "f1_score": 0.9666,
+    "cv_f1_mean": 0.9667,
+    "training_time_seconds": 6.9635,
+    "inference_latency_ms": 0.0471,
+    "feature_count": 42
+  },
+  "aco_model_20_features": {
+    "model_name": "ACO (20 Features) + RF + XGBoost Soft Voting Ensemble",
+    "accuracy": 0.9635,
+    "precision": 0.969,
+    "recall": 0.9646,
+    "f1_score": 0.9668,
+    "cv_f1_mean": 0.9637,
+    "training_time_seconds": 8.1966,
+    "inference_latency_ms": 0.0438,
+    "feature_count": 20,
+    "confusion_matrix": {
+      "true_negatives": 865,
+      "false_positives": 34,
+      "false_negatives": 39,
+      "true_positives": 1062
+    },
+    "sub_models": {
+      "random_forest_aco": {
+        "accuracy": 0.9565,
+        "f1_score": 0.9603,
+        "recall": 0.9555
+      },
+      "xgboost_aco": {
+        "accuracy": 0.9635,
+        "f1_score": 0.9667,
+        "recall": 0.9619
+      }
+    }
+  },
+  "delta_comparison": {
+    "delta_accuracy": 0.0,
+    "delta_precision": -0.0052,
+    "delta_recall": 0.0055,
+    "delta_f1_score": 0.0002,
+    "delta_cv_f1": -0.003,
+    "delta_training_time_seconds": 1.2331,
+    "delta_inference_latency_ms": -0.0033,
+    "delta_feature_count": -22
+  }
+}

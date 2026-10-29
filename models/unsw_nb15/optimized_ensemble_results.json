@@ -1,0 +1,92 @@
+{
+  "experiment_name": "Optimized Weighted Ensemble (Random Forest + XGBoost + LightGBM)",
+  "timestamp": "2026-09-05 10:55:50",
+  "dataset": "UNSW-NB15",
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "feature_count": 42,
+  "optimization_strategy": "Out-of-Fold (OOF) 5-Fold Stratified Cross-Validation on Training Set (Strict Zero Test Leakage)",
+  "optimization_objective": "F1-Score Maximization over Simplex Constraint (sum(w) = 1, w >= 0)",
+  "oof_training_summary": {
+    "rf_oof_f1": 0.9557,
+    "xgb_oof_f1": 0.9692,
+    "lgbm_oof_f1": 0.9695,
+    "equal_weights_oof_f1": 0.9683,
+    "optimized_weights_oof_f1": 0.9702,
+    "learned_weights": {
+      "w_random_forest": 0.12,
+      "w_xgboost": 0.65,
+      "w_lightgbm": 0.23
+    }
+  },
+  "learned_optimal_weights": {
+    "random_forest": 0.12,
+    "xgboost": 0.65,
+    "lightgbm": 0.23
+  },
+  "test_set_evaluation": {
+    "A_individual_rf": {
+      "accuracy": 0.95,
+      "precision": 0.9596,
+      "recall": 0.9491,
+      "f1_score": 0.9543,
+      "roc_auc": 0.9921,
+      "fpr": 0.0489,
+      "fnr": 0.0509
+    },
+    "B_individual_xgboost": {
+      "accuracy": 0.968,
+      "precision": 0.9788,
+      "recall": 0.9628,
+      "f1_score": 0.9707,
+      "roc_auc": 0.9953,
+      "fpr": 0.0256,
+      "fnr": 0.0372
+    },
+    "C_individual_lightgbm": {
+      "accuracy": 0.969,
+      "precision": 0.9779,
+      "recall": 0.9655,
+      "f1_score": 0.9717,
+      "roc_auc": 0.9953,
+      "fpr": 0.0267,
+      "fnr": 0.0345
+    },
+    "D_equal_weighted_ensemble": {
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "accuracy": 0.9675,
+      "precision": 0.9779,
+      "recall": 0.9628,
+      "f1_score": 0.9703,
+      "roc_auc": 0.9951,
+      "fpr": 0.0267,
+      "fnr": 0.0372
+    },
+    "E_optimized_weighted_ensemble": {
+      "weights": [
+        0.12,
+        0.65,
+        0.23
+      ],
+      "accuracy": 0.968,
+      "precision": 0.9788,
+      "recall": 0.9628,
+      "f1_score": 0.9707,
+      "roc_auc": 0.9954,
+      "fpr": 0.0256,
+      "fnr": 0.0372,
+      "training_time_seconds": 0.5688,
+      "inference_latency_ms": 0.02,
+      "confusion_matrix": {
+        "true_negatives": 876,
+        "false_positives": 23,
+        "false_negatives": 41,
+        "true_positives": 1060
+      }
+    }
+  }
+}

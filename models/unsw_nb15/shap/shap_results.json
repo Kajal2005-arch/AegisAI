@@ -1,0 +1,895 @@
+{
+    "metadata": {
+        "dataset": "UNSW-NB15",
+        "random_state": 42,
+        "number_of_samples_explained": 200,
+        "background_samples_count": 50,
+        "total_features": 42
+    },
+    "model_explainability": {
+        "LightGBM": {
+            "explainer_method": "TreeExplainer",
+            "feature_ranking": [
+                {
+                    "rank": 1,
+                    "feature": "sttl",
+                    "mean_abs_shap": 2.582498538051827
+                },
+                {
+                    "rank": 2,
+                    "feature": "ct_state_ttl",
+                    "mean_abs_shap": 1.379948816193662
+                },
+                {
+                    "rank": 3,
+                    "feature": "ct_dst_src_ltm",
+                    "mean_abs_shap": 0.822694573170694
+                },
+                {
+                    "rank": 4,
+                    "feature": "ct_dst_sport_ltm",
+                    "mean_abs_shap": 0.7143330967947246
+                },
+                {
+                    "rank": 5,
+                    "feature": "service",
+                    "mean_abs_shap": 0.6179239002862891
+                },
+                {
+                    "rank": 6,
+                    "feature": "sbytes",
+                    "mean_abs_shap": 0.4496264323934369
+                },
+                {
+                    "rank": 7,
+                    "feature": "proto",
+                    "mean_abs_shap": 0.37346062698067783
+                },
+                {
+                    "rank": 8,
+                    "feature": "tcprtt",
+                    "mean_abs_shap": 0.31238027390300666
+                },
+                {
+                    "rank": 9,
+                    "feature": "smean",
+                    "mean_abs_shap": 0.2787659706128102
+                },
+                {
+                    "rank": 10,
+                    "feature": "dbytes",
+                    "mean_abs_shap": 0.24417295617812218
+                },
+                {
+                    "rank": 11,
+                    "feature": "ct_srv_src",
+                    "mean_abs_shap": 0.2333825034740114
+                },
+                {
+                    "rank": 12,
+                    "feature": "ct_srv_dst",
+                    "mean_abs_shap": 0.22649360738759394
+                },
+                {
+                    "rank": 13,
+                    "feature": "synack",
+                    "mean_abs_shap": 0.15921791157543633
+                },
+                {
+                    "rank": 14,
+                    "feature": "dload",
+                    "mean_abs_shap": 0.12007544734977726
+                },
+                {
+                    "rank": 15,
+                    "feature": "ct_src_ltm",
+                    "mean_abs_shap": 0.10174700780606677
+                },
+                {
+                    "rank": 16,
+                    "feature": "dmean",
+                    "mean_abs_shap": 0.09944904432622784
+                },
+                {
+                    "rank": 17,
+                    "feature": "stcpb",
+                    "mean_abs_shap": 0.0979869352588253
+                },
+                {
+                    "rank": 18,
+                    "feature": "rate",
+                    "mean_abs_shap": 0.09075522525326278
+                },
+                {
+                    "rank": 19,
+                    "feature": "response_body_len",
+                    "mean_abs_shap": 0.0854354011573677
+                },
+                {
+                    "rank": 20,
+                    "feature": "dloss",
+                    "mean_abs_shap": 0.0782766865035415
+                },
+                {
+                    "rank": 21,
+                    "feature": "ct_src_dport_ltm",
+                    "mean_abs_shap": 0.0723289494246541
+                },
+                {
+                    "rank": 22,
+                    "feature": "sload",
+                    "mean_abs_shap": 0.06090533878545987
+                },
+                {
+                    "rank": 23,
+                    "feature": "dur",
+                    "mean_abs_shap": 0.05600756222865406
+                },
+                {
+                    "rank": 24,
+                    "feature": "sloss",
+                    "mean_abs_shap": 0.055576667303599836
+                },
+                {
+                    "rank": 25,
+                    "feature": "dpkts",
+                    "mean_abs_shap": 0.04973872897027055
+                },
+                {
+                    "rank": 26,
+                    "feature": "dtcpb",
+                    "mean_abs_shap": 0.04496127808134029
+                },
+                {
+                    "rank": 27,
+                    "feature": "state",
+                    "mean_abs_shap": 0.04361539469718394
+                },
+                {
+                    "rank": 28,
+                    "feature": "ct_dst_ltm",
+                    "mean_abs_shap": 0.030882049397255914
+                },
+                {
+                    "rank": 29,
+                    "feature": "sinpkt",
+                    "mean_abs_shap": 0.030061644942401114
+                },
+                {
+                    "rank": 30,
+                    "feature": "dinpkt",
+                    "mean_abs_shap": 0.02970017375025548
+                },
+                {
+                    "rank": 31,
+                    "feature": "ackdat",
+                    "mean_abs_shap": 0.025940464393191663
+                },
+                {
+                    "rank": 32,
+                    "feature": "spkts",
+                    "mean_abs_shap": 0.02132761336102951
+                },
+                {
+                    "rank": 33,
+                    "feature": "djit",
+                    "mean_abs_shap": 0.020965274417991404
+                },
+                {
+                    "rank": 34,
+                    "feature": "trans_depth",
+                    "mean_abs_shap": 0.016419047091839015
+                },
+                {
+                    "rank": 35,
+                    "feature": "dttl",
+                    "mean_abs_shap": 0.006140770222979803
+                },
+                {
+                    "rank": 36,
+                    "feature": "sjit",
+                    "mean_abs_shap": 0.005572858304058432
+                },
+                {
+                    "rank": 37,
+                    "feature": "is_sm_ips_ports",
+                    "mean_abs_shap": 0.002796511935091911
+                },
+                {
+                    "rank": 38,
+                    "feature": "swin",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 39,
+                    "feature": "dwin",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 40,
+                    "feature": "is_ftp_login",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 41,
+                    "feature": "ct_ftp_cmd",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 42,
+                    "feature": "ct_flw_http_mthd",
+                    "mean_abs_shap": 0.0
+                }
+            ]
+        },
+        "XGBoost": {
+            "explainer_method": "PermutationExplainer (predict_proba)",
+            "feature_ranking": [
+                {
+                    "rank": 1,
+                    "feature": "sttl",
+                    "mean_abs_shap": 0.29666500671447144
+                },
+                {
+                    "rank": 2,
+                    "feature": "ct_dst_src_ltm",
+                    "mean_abs_shap": 0.09126405045363165
+                },
+                {
+                    "rank": 3,
+                    "feature": "service",
+                    "mean_abs_shap": 0.05114198438113251
+                },
+                {
+                    "rank": 4,
+                    "feature": "sbytes",
+                    "mean_abs_shap": 0.03332780285680476
+                },
+                {
+                    "rank": 5,
+                    "feature": "ct_dst_sport_ltm",
+                    "mean_abs_shap": 0.03167077282479381
+                },
+                {
+                    "rank": 6,
+                    "feature": "proto",
+                    "mean_abs_shap": 0.024343705925823595
+                },
+                {
+                    "rank": 7,
+                    "feature": "dbytes",
+                    "mean_abs_shap": 0.023579953654254516
+                },
+                {
+                    "rank": 8,
+                    "feature": "smean",
+                    "mean_abs_shap": 0.023481179138745062
+                },
+                {
+                    "rank": 9,
+                    "feature": "tcprtt",
+                    "mean_abs_shap": 0.020525281109320934
+                },
+                {
+                    "rank": 10,
+                    "feature": "ct_srv_src",
+                    "mean_abs_shap": 0.015893961869628544
+                },
+                {
+                    "rank": 11,
+                    "feature": "ct_srv_dst",
+                    "mean_abs_shap": 0.01385569757514284
+                },
+                {
+                    "rank": 12,
+                    "feature": "synack",
+                    "mean_abs_shap": 0.013593214476887081
+                },
+                {
+                    "rank": 13,
+                    "feature": "dmean",
+                    "mean_abs_shap": 0.013035282846617043
+                },
+                {
+                    "rank": 14,
+                    "feature": "dload",
+                    "mean_abs_shap": 0.011622783098187794
+                },
+                {
+                    "rank": 15,
+                    "feature": "ct_state_ttl",
+                    "mean_abs_shap": 0.00943853964532304
+                },
+                {
+                    "rank": 16,
+                    "feature": "ct_src_ltm",
+                    "mean_abs_shap": 0.008960688299411705
+                },
+                {
+                    "rank": 17,
+                    "feature": "response_body_len",
+                    "mean_abs_shap": 0.0077930014397183545
+                },
+                {
+                    "rank": 18,
+                    "feature": "rate",
+                    "mean_abs_shap": 0.006836091358851997
+                },
+                {
+                    "rank": 19,
+                    "feature": "ct_src_dport_ltm",
+                    "mean_abs_shap": 0.006784759920973886
+                },
+                {
+                    "rank": 20,
+                    "feature": "stcpb",
+                    "mean_abs_shap": 0.006497353544727815
+                },
+                {
+                    "rank": 21,
+                    "feature": "sload",
+                    "mean_abs_shap": 0.005606079729619815
+                },
+                {
+                    "rank": 22,
+                    "feature": "dloss",
+                    "mean_abs_shap": 0.004503341909314333
+                },
+                {
+                    "rank": 23,
+                    "feature": "dur",
+                    "mean_abs_shap": 0.0040957580796409515
+                },
+                {
+                    "rank": 24,
+                    "feature": "ct_dst_ltm",
+                    "mean_abs_shap": 0.0033419547777863044
+                },
+                {
+                    "rank": 25,
+                    "feature": "dinpkt",
+                    "mean_abs_shap": 0.0033210813551119637
+                },
+                {
+                    "rank": 26,
+                    "feature": "sloss",
+                    "mean_abs_shap": 0.0031052478652547864
+                },
+                {
+                    "rank": 27,
+                    "feature": "dpkts",
+                    "mean_abs_shap": 0.002743525460448001
+                },
+                {
+                    "rank": 28,
+                    "feature": "sinpkt",
+                    "mean_abs_shap": 0.0025307356488046915
+                },
+                {
+                    "rank": 29,
+                    "feature": "ackdat",
+                    "mean_abs_shap": 0.002292962822881818
+                },
+                {
+                    "rank": 30,
+                    "feature": "djit",
+                    "mean_abs_shap": 0.001946369197205059
+                },
+                {
+                    "rank": 31,
+                    "feature": "dtcpb",
+                    "mean_abs_shap": 0.0018024146434328589
+                },
+                {
+                    "rank": 32,
+                    "feature": "trans_depth",
+                    "mean_abs_shap": 0.0011063319283071903
+                },
+                {
+                    "rank": 33,
+                    "feature": "state",
+                    "mean_abs_shap": 0.0010530677822313734
+                },
+                {
+                    "rank": 34,
+                    "feature": "sjit",
+                    "mean_abs_shap": 0.0006721874760932414
+                },
+                {
+                    "rank": 35,
+                    "feature": "spkts",
+                    "mean_abs_shap": 0.0004286003141517
+                },
+                {
+                    "rank": 36,
+                    "feature": "dttl",
+                    "mean_abs_shap": 0.00021971749487332946
+                },
+                {
+                    "rank": 37,
+                    "feature": "swin",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 38,
+                    "feature": "dwin",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 39,
+                    "feature": "is_ftp_login",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 40,
+                    "feature": "ct_ftp_cmd",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 41,
+                    "feature": "ct_flw_http_mthd",
+                    "mean_abs_shap": 0.0
+                },
+                {
+                    "rank": 42,
+                    "feature": "is_sm_ips_ports",
+                    "mean_abs_shap": 0.0
+                }
+            ]
+        },
+        "RF + XGBoost Soft Voting": {
+            "explainer_method": "PermutationExplainer (VotingClassifier soft-voting predict_proba)",
+            "feature_ranking": [
+                {
+                    "rank": 1,
+                    "feature": "sttl",
+                    "mean_abs_shap": 0.19397987949336465
+                },
+                {
+                    "rank": 2,
+                    "feature": "ct_dst_src_ltm",
+                    "mean_abs_shap": 0.06713503853476806
+                },
+                {
+                    "rank": 3,
+                    "feature": "service",
+                    "mean_abs_shap": 0.03549842140247257
+                },
+                {
+                    "rank": 4,
+                    "feature": "sbytes",
+                    "mean_abs_shap": 0.031980290941025266
+                },
+                {
+                    "rank": 5,
+                    "feature": "ct_state_ttl",
+                    "mean_abs_shap": 0.03044512334466067
+                },
+                {
+                    "rank": 6,
+                    "feature": "ct_dst_sport_ltm",
+                    "mean_abs_shap": 0.030281809758154213
+                },
+                {
+                    "rank": 7,
+                    "feature": "smean",
+                    "mean_abs_shap": 0.02354000922179197
+                },
+                {
+                    "rank": 8,
+                    "feature": "dttl",
+                    "mean_abs_shap": 0.021670414945959386
+                },
+                {
+                    "rank": 9,
+                    "feature": "dbytes",
+                    "mean_abs_shap": 0.018858402922772133
+                },
+                {
+                    "rank": 10,
+                    "feature": "tcprtt",
+                    "mean_abs_shap": 0.01725316625780948
+                },
+                {
+                    "rank": 11,
+                    "feature": "sloss",
+                    "mean_abs_shap": 0.015986992103391537
+                },
+                {
+                    "rank": 12,
+                    "feature": "proto",
+                    "mean_abs_shap": 0.013891791466605956
+                },
+                {
+                    "rank": 13,
+                    "feature": "synack",
+                    "mean_abs_shap": 0.01376456401465524
+                },
+                {
+                    "rank": 14,
+                    "feature": "sload",
+                    "mean_abs_shap": 0.011868707001709784
+                },
+                {
+                    "rank": 15,
+                    "feature": "ct_srv_dst",
+                    "mean_abs_shap": 0.011573884563258268
+                },
+                {
+                    "rank": 16,
+                    "feature": "ct_srv_src",
+                    "mean_abs_shap": 0.011031697055381852
+                },
+                {
+                    "rank": 17,
+                    "feature": "swin",
+                    "mean_abs_shap": 0.011006669698478213
+                },
+                {
+                    "rank": 18,
+                    "feature": "rate",
+                    "mean_abs_shap": 0.009441100887128807
+                },
+                {
+                    "rank": 19,
+                    "feature": "dload",
+                    "mean_abs_shap": 0.008427785871055124
+                },
+                {
+                    "rank": 20,
+                    "feature": "dmean",
+                    "mean_abs_shap": 0.008190354928293675
+                },
+                {
+                    "rank": 21,
+                    "feature": "ackdat",
+                    "mean_abs_shap": 0.007888673951918607
+                },
+                {
+                    "rank": 22,
+                    "feature": "state",
+                    "mean_abs_shap": 0.005908689304467239
+                },
+                {
+                    "rank": 23,
+                    "feature": "dloss",
+                    "mean_abs_shap": 0.005391501187035805
+                },
+                {
+                    "rank": 24,
+                    "feature": "dur",
+                    "mean_abs_shap": 0.005380952526657085
+                },
+                {
+                    "rank": 25,
+                    "feature": "ct_src_ltm",
+                    "mean_abs_shap": 0.005129404385974371
+                },
+                {
+                    "rank": 26,
+                    "feature": "response_body_len",
+                    "mean_abs_shap": 0.005083356148825274
+                },
+                {
+                    "rank": 27,
+                    "feature": "ct_src_dport_ltm",
+                    "mean_abs_shap": 0.004177972886511251
+                },
+                {
+                    "rank": 28,
+                    "feature": "stcpb",
+                    "mean_abs_shap": 0.004099233099124274
+                },
+                {
+                    "rank": 29,
+                    "feature": "dinpkt",
+                    "mean_abs_shap": 0.003933719156095175
+                },
+                {
+                    "rank": 30,
+                    "feature": "sinpkt",
+                    "mean_abs_shap": 0.0036238653398771663
+                },
+                {
+                    "rank": 31,
+                    "feature": "ct_dst_ltm",
+                    "mean_abs_shap": 0.0030317521567196615
+                },
+                {
+                    "rank": 32,
+                    "feature": "dpkts",
+                    "mean_abs_shap": 0.002873544238761701
+                },
+                {
+                    "rank": 33,
+                    "feature": "spkts",
+                    "mean_abs_shap": 0.0024556236474287006
+                },
+                {
+                    "rank": 34,
+                    "feature": "djit",
+                    "mean_abs_shap": 0.0018679611953212473
+                },
+                {
+                    "rank": 35,
+                    "feature": "sjit",
+                    "mean_abs_shap": 0.0017422639986566335
+                },
+                {
+                    "rank": 36,
+                    "feature": "dtcpb",
+                    "mean_abs_shap": 0.0013878644389204076
+                },
+                {
+                    "rank": 37,
+                    "feature": "is_sm_ips_ports",
+                    "mean_abs_shap": 0.000914814313068382
+                },
+                {
+                    "rank": 38,
+                    "feature": "dwin",
+                    "mean_abs_shap": 0.0006239500510801599
+                },
+                {
+                    "rank": 39,
+                    "feature": "trans_depth",
+                    "mean_abs_shap": 0.0005539281946706252
+                },
+                {
+                    "rank": 40,
+                    "feature": "ct_flw_http_mthd",
+                    "mean_abs_shap": 0.0001847242405985422
+                },
+                {
+                    "rank": 41,
+                    "feature": "is_ftp_login",
+                    "mean_abs_shap": 1.0380891197429292e-05
+                },
+                {
+                    "rank": 42,
+                    "feature": "ct_ftp_cmd",
+                    "mean_abs_shap": 6.194902669794529e-06
+                }
+            ]
+        },
+        "ACO 20-Feature Ensemble": {
+            "explainer_method": "PermutationExplainer (20-Feature Subspace VotingClassifier)",
+            "feature_ranking": [
+                {
+                    "rank": 1,
+                    "feature": "sttl",
+                    "mean_abs_shap": 0.19640371446254154
+                },
+                {
+                    "rank": 2,
+                    "feature": "ct_dst_src_ltm",
+                    "mean_abs_shap": 0.07359746260672102
+                },
+                {
+                    "rank": 3,
+                    "feature": "swin",
+                    "mean_abs_shap": 0.057730688591317116
+                },
+                {
+                    "rank": 4,
+                    "feature": "ct_state_ttl",
+                    "mean_abs_shap": 0.03726261669475574
+                },
+                {
+                    "rank": 5,
+                    "feature": "sbytes",
+                    "mean_abs_shap": 0.03511376324199781
+                },
+                {
+                    "rank": 6,
+                    "feature": "ct_dst_sport_ltm",
+                    "mean_abs_shap": 0.03403586196036577
+                },
+                {
+                    "rank": 7,
+                    "feature": "smean",
+                    "mean_abs_shap": 0.031022899185852784
+                },
+                {
+                    "rank": 8,
+                    "feature": "service",
+                    "mean_abs_shap": 0.026253412872199698
+                },
+                {
+                    "rank": 9,
+                    "feature": "ct_srv_dst",
+                    "mean_abs_shap": 0.023474039828061934
+                },
+                {
+                    "rank": 10,
+                    "feature": "dttl",
+                    "mean_abs_shap": 0.020792188345227173
+                },
+                {
+                    "rank": 11,
+                    "feature": "dload",
+                    "mean_abs_shap": 0.020466852219540827
+                },
+                {
+                    "rank": 12,
+                    "feature": "dmean",
+                    "mean_abs_shap": 0.01841577037638077
+                },
+                {
+                    "rank": 13,
+                    "feature": "dinpkt",
+                    "mean_abs_shap": 0.01367436637875618
+                },
+                {
+                    "rank": 14,
+                    "feature": "dur",
+                    "mean_abs_shap": 0.013006536146181955
+                },
+                {
+                    "rank": 15,
+                    "feature": "spkts",
+                    "mean_abs_shap": 0.0095621297084119
+                },
+                {
+                    "rank": 16,
+                    "feature": "ct_src_ltm",
+                    "mean_abs_shap": 0.009184948435033124
+                },
+                {
+                    "rank": 17,
+                    "feature": "sinpkt",
+                    "mean_abs_shap": 0.007474883748889485
+                },
+                {
+                    "rank": 18,
+                    "feature": "ct_src_dport_ltm",
+                    "mean_abs_shap": 0.007198146601939927
+                },
+                {
+                    "rank": 19,
+                    "feature": "ct_flw_http_mthd",
+                    "mean_abs_shap": 0.0024731741959396754
+                },
+                {
+                    "rank": 20,
+                    "feature": "dwin",
+                    "mean_abs_shap": 0.0023330634897485115
+                }
+            ]
+        }
+    },
+    "aco_feature_comparison": {
+        "aco_selected_features_count": 20,
+        "aco_selected_features": [
+            "dur",
+            "service",
+            "spkts",
+            "sbytes",
+            "sttl",
+            "dttl",
+            "dload",
+            "sinpkt",
+            "dinpkt",
+            "swin",
+            "dwin",
+            "smean",
+            "dmean",
+            "ct_state_ttl",
+            "ct_src_dport_ltm",
+            "ct_dst_sport_ltm",
+            "ct_dst_src_ltm",
+            "ct_flw_http_mthd",
+            "ct_src_ltm",
+            "ct_srv_dst"
+        ],
+        "top10_lgbm_in_aco_count": 7,
+        "top10_lgbm_in_aco_features": [
+            "smean",
+            "sttl",
+            "sbytes",
+            "ct_dst_sport_ltm",
+            "service",
+            "ct_dst_src_ltm",
+            "ct_state_ttl"
+        ]
+    },
+    "cross_model_comparison": {
+        "top10_lgbm_features": [
+            "sttl",
+            "ct_state_ttl",
+            "ct_dst_src_ltm",
+            "ct_dst_sport_ltm",
+            "service",
+            "sbytes",
+            "proto",
+            "tcprtt",
+            "smean",
+            "dbytes"
+        ],
+        "top10_xgboost_features": [
+            "sttl",
+            "ct_dst_src_ltm",
+            "service",
+            "sbytes",
+            "ct_dst_sport_ltm",
+            "proto",
+            "dbytes",
+            "smean",
+            "tcprtt",
+            "ct_srv_src"
+        ],
+        "top10_overlap_count": 9,
+        "top10_overlap_features": [
+            "tcprtt",
+            "smean",
+            "sttl",
+            "proto",
+            "sbytes",
+            "ct_dst_sport_ltm",
+            "service",
+            "ct_dst_src_ltm",
+            "dbytes"
+        ]
+    },
+    "individual_examples": {
+        "normal_example": {
+            "test_partition_row_index": 168,
+            "true_label": 0,
+            "predicted_label": 0,
+            "top_protective_features": [
+                {
+                    "feature": "service",
+                    "shap_value": -0.8232719353252816
+                },
+                {
+                    "feature": "tcprtt",
+                    "shap_value": -0.6684057070444268
+                },
+                {
+                    "feature": "ct_dst_sport_ltm",
+                    "shap_value": -0.5026072176550925
+                },
+                {
+                    "feature": "synack",
+                    "shap_value": -0.4028106363237826
+                },
+                {
+                    "feature": "rate",
+                    "shap_value": -0.37610635104782475
+                }
+            ]
+        },
+        "attack_example": {
+            "test_partition_row_index": 340,
+            "true_label": 1,
+            "predicted_label": 1,
+            "top_attack_pushing_features": [
+                {
+                    "feature": "sttl",
+                    "shap_value": 1.3220290113549558
+                },
+                {
+                    "feature": "dbytes",
+                    "shap_value": 1.1500338871613067
+                },
+                {
+                    "feature": "ct_state_ttl",
+                    "shap_value": 1.1228929342365146
+                },
+                {
+                    "feature": "service",
+                    "shap_value": 0.6622546559877378
+                },
+                {
+                    "feature": "dmean",
+                    "shap_value": 0.4246889321962172
+                }
+            ]
+        }
+    },
+    "limitations_and_disclaimers": [
+        "SHAP values represent statistical feature attribution towards model output; they do NOT prove physical causality.",
+        "A high SHAP value indicates that a feature strongly influenced the tree split path for this specific dataset partition.",
+        "Explainability does not guarantee model correctness or cross-domain generalizability."
+    ]
+}

@@ -1,0 +1,70 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environment and cache
+aegis_env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Java build output
+target/
+build/
+*.class
+
+# Local tools and IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and local databases
+*.log
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# Local configuration
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Local runtime output
+captured_traffic.csv
+vulnerability_report.csv
+@'
+
+# Bundled Maven distribution
+.maven/
+
+# Large CICIDS2017 dataset files
+data/CICIDS2017/Wednesday-workingHours.pcap_ISCX.csv
+data/CICIDS2017/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+'@ | Add-Content -Encoding utf8 .gitignore
+Add-Content -Encoding utf8 .gitignore "`n# Antivirus test sample`n/eicar.com"
+# Antivirus test sample
+/eicar.com
+
+# Antivirus test sample
+/eicar.com
+
+# Antivirus test sample
+/eicar.com
+
+# Local network traffic data
+captured_traffic.csv
+synthetic_traffic.csv

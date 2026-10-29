@@ -1,0 +1,1040 @@
+{
+    "metadata": {
+        "dataset": "UNSW-NB15",
+        "random_state": 42,
+        "train_samples_count": 8000,
+        "test_samples_count": 2000,
+        "evaluated_models": [
+            "LightGBM",
+            "XGBoost",
+            "RF + XGBoost Soft Voting",
+            "ACO 20-Feature Ensemble"
+        ],
+        "all_attack_categories": [
+            "Normal",
+            "Generic",
+            "Exploits",
+            "Fuzzers",
+            "DoS",
+            "Reconnaissance",
+            "Analysis",
+            "Shellcode",
+            "Backdoor",
+            "Worms"
+        ],
+        "test_set_category_counts": {
+            "Normal": 899,
+            "Generic": 465,
+            "Exploits": 269,
+            "Fuzzers": 145,
+            "DoS": 96,
+            "Reconnaissance": 82,
+            "Analysis": 23,
+            "Shellcode": 12,
+            "Backdoor": 9,
+            "Worms": 0
+        },
+        "low_sample_categories_note": "Analysis (23), Shellcode (12), Backdoor (9), and Worms (0) have low sample counts (<30); metrics must be interpreted with academic caution."
+    },
+    "model_performance_by_category": {
+        "LightGBM": {
+            "total_attack_samples": 1101,
+            "total_attack_detected": 1063,
+            "total_attack_missed": 38,
+            "overall_attack_detection_rate": 0.9654859218891917,
+            "macro_average_category_recall": 0.9497044434353605,
+            "weighted_average_category_recall": 0.9654859218891917,
+            "category_metrics": {
+                "Normal": {
+                    "sample_count": 899,
+                    "correct_benign": 875,
+                    "false_positives_predicted_as_attack": 24,
+                    "false_positive_rate": 0.026696329254727477,
+                    "accuracy_on_benign": 0.9733036707452726,
+                    "is_attack": false
+                },
+                "Generic": {
+                    "sample_count": 465,
+                    "detected_as_attack": 464,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9978494623655914,
+                    "false_negative_rate": 0.002150537634408602,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.631578947368421
+                },
+                "Exploits": {
+                    "sample_count": 269,
+                    "detected_as_attack": 261,
+                    "missed_as_normal": 8,
+                    "detection_rate": 0.9702602230483272,
+                    "false_negative_rate": 0.02973977695167286,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 21.052631578947366
+                },
+                "Fuzzers": {
+                    "sample_count": 145,
+                    "detected_as_attack": 123,
+                    "missed_as_normal": 22,
+                    "detection_rate": 0.8482758620689655,
+                    "false_negative_rate": 0.15172413793103448,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 57.89473684210527
+                },
+                "DoS": {
+                    "sample_count": 96,
+                    "detected_as_attack": 91,
+                    "missed_as_normal": 5,
+                    "detection_rate": 0.9479166666666666,
+                    "false_negative_rate": 0.052083333333333336,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 13.157894736842104
+                },
+                "Reconnaissance": {
+                    "sample_count": 82,
+                    "detected_as_attack": 82,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Analysis": {
+                    "sample_count": 23,
+                    "detected_as_attack": 23,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Shellcode": {
+                    "sample_count": 12,
+                    "detected_as_attack": 10,
+                    "missed_as_normal": 2,
+                    "detection_rate": 0.8333333333333334,
+                    "false_negative_rate": 0.16666666666666666,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 5.263157894736842
+                },
+                "Backdoor": {
+                    "sample_count": 9,
+                    "detected_as_attack": 9,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Worms": {
+                    "sample_count": 0,
+                    "detected_as_attack": 0,
+                    "missed_as_normal": 0,
+                    "detection_rate": null,
+                    "false_negative_rate": null,
+                    "fn_contribution_pct": 0.0,
+                    "is_low_sample": true,
+                    "note": "Zero occurrences in the 2,000-sample test partition."
+                }
+            },
+            "rankings": {
+                "highest_detection_rate": [
+                    "Reconnaissance",
+                    "Analysis",
+                    "Backdoor",
+                    "Generic",
+                    "Exploits",
+                    "DoS",
+                    "Fuzzers",
+                    "Shellcode"
+                ],
+                "lowest_detection_rate": [
+                    "Shellcode",
+                    "Fuzzers",
+                    "DoS",
+                    "Exploits",
+                    "Generic",
+                    "Reconnaissance",
+                    "Analysis",
+                    "Backdoor"
+                ],
+                "highest_false_negative_count": [
+                    "Fuzzers",
+                    "Exploits",
+                    "DoS",
+                    "Shellcode",
+                    "Generic",
+                    "Reconnaissance",
+                    "Analysis",
+                    "Backdoor"
+                ]
+            }
+        },
+        "XGBoost": {
+            "total_attack_samples": 1101,
+            "total_attack_detected": 1060,
+            "total_attack_missed": 41,
+            "overall_attack_detection_rate": 0.9627611262488647,
+            "macro_average_category_recall": 0.9381361018283849,
+            "weighted_average_category_recall": 0.9627611262488647,
+            "category_metrics": {
+                "Normal": {
+                    "sample_count": 899,
+                    "correct_benign": 876,
+                    "false_positives_predicted_as_attack": 23,
+                    "false_positive_rate": 0.025583982202447165,
+                    "accuracy_on_benign": 0.9744160177975528,
+                    "is_attack": false
+                },
+                "Generic": {
+                    "sample_count": 465,
+                    "detected_as_attack": 464,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9978494623655914,
+                    "false_negative_rate": 0.002150537634408602,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.4390243902439024
+                },
+                "Exploits": {
+                    "sample_count": 269,
+                    "detected_as_attack": 259,
+                    "missed_as_normal": 10,
+                    "detection_rate": 0.9628252788104089,
+                    "false_negative_rate": 0.03717472118959108,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 24.390243902439025
+                },
+                "Fuzzers": {
+                    "sample_count": 145,
+                    "detected_as_attack": 123,
+                    "missed_as_normal": 22,
+                    "detection_rate": 0.8482758620689655,
+                    "false_negative_rate": 0.15172413793103448,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 53.65853658536586
+                },
+                "DoS": {
+                    "sample_count": 96,
+                    "detected_as_attack": 92,
+                    "missed_as_normal": 4,
+                    "detection_rate": 0.9583333333333334,
+                    "false_negative_rate": 0.041666666666666664,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 9.75609756097561
+                },
+                "Reconnaissance": {
+                    "sample_count": 82,
+                    "detected_as_attack": 81,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9878048780487805,
+                    "false_negative_rate": 0.012195121951219513,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.4390243902439024
+                },
+                "Analysis": {
+                    "sample_count": 23,
+                    "detected_as_attack": 23,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Shellcode": {
+                    "sample_count": 12,
+                    "detected_as_attack": 9,
+                    "missed_as_normal": 3,
+                    "detection_rate": 0.75,
+                    "false_negative_rate": 0.25,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 7.317073170731707
+                },
+                "Backdoor": {
+                    "sample_count": 9,
+                    "detected_as_attack": 9,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Worms": {
+                    "sample_count": 0,
+                    "detected_as_attack": 0,
+                    "missed_as_normal": 0,
+                    "detection_rate": null,
+                    "false_negative_rate": null,
+                    "fn_contribution_pct": 0.0,
+                    "is_low_sample": true,
+                    "note": "Zero occurrences in the 2,000-sample test partition."
+                }
+            },
+            "rankings": {
+                "highest_detection_rate": [
+                    "Analysis",
+                    "Backdoor",
+                    "Generic",
+                    "Reconnaissance",
+                    "Exploits",
+                    "DoS",
+                    "Fuzzers",
+                    "Shellcode"
+                ],
+                "lowest_detection_rate": [
+                    "Shellcode",
+                    "Fuzzers",
+                    "DoS",
+                    "Exploits",
+                    "Reconnaissance",
+                    "Generic",
+                    "Analysis",
+                    "Backdoor"
+                ],
+                "highest_false_negative_count": [
+                    "Fuzzers",
+                    "Exploits",
+                    "DoS",
+                    "Shellcode",
+                    "Generic",
+                    "Reconnaissance",
+                    "Analysis",
+                    "Backdoor"
+                ]
+            }
+        },
+        "RF + XGBoost Soft Voting": {
+            "total_attack_samples": 1101,
+            "total_attack_detected": 1056,
+            "total_attack_missed": 45,
+            "overall_attack_detection_rate": 0.9591280653950953,
+            "macro_average_category_recall": 0.943845038716818,
+            "weighted_average_category_recall": 0.9591280653950953,
+            "category_metrics": {
+                "Normal": {
+                    "sample_count": 899,
+                    "correct_benign": 871,
+                    "false_positives_predicted_as_attack": 28,
+                    "false_positive_rate": 0.03114571746384872,
+                    "accuracy_on_benign": 0.9688542825361512,
+                    "is_attack": false
+                },
+                "Generic": {
+                    "sample_count": 465,
+                    "detected_as_attack": 464,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9978494623655914,
+                    "false_negative_rate": 0.002150537634408602,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.2222222222222223
+                },
+                "Exploits": {
+                    "sample_count": 269,
+                    "detected_as_attack": 260,
+                    "missed_as_normal": 9,
+                    "detection_rate": 0.966542750929368,
+                    "false_negative_rate": 0.03345724907063197,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 20.0
+                },
+                "Fuzzers": {
+                    "sample_count": 145,
+                    "detected_as_attack": 117,
+                    "missed_as_normal": 28,
+                    "detection_rate": 0.8068965517241379,
+                    "false_negative_rate": 0.19310344827586207,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 62.22222222222222
+                },
+                "DoS": {
+                    "sample_count": 96,
+                    "detected_as_attack": 92,
+                    "missed_as_normal": 4,
+                    "detection_rate": 0.9583333333333334,
+                    "false_negative_rate": 0.041666666666666664,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 8.88888888888889
+                },
+                "Reconnaissance": {
+                    "sample_count": 82,
+                    "detected_as_attack": 81,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9878048780487805,
+                    "false_negative_rate": 0.012195121951219513,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.2222222222222223
+                },
+                "Analysis": {
+                    "sample_count": 23,
+                    "detected_as_attack": 23,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Shellcode": {
+                    "sample_count": 12,
+                    "detected_as_attack": 10,
+                    "missed_as_normal": 2,
+                    "detection_rate": 0.8333333333333334,
+                    "false_negative_rate": 0.16666666666666666,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 4.444444444444445
+                },
+                "Backdoor": {
+                    "sample_count": 9,
+                    "detected_as_attack": 9,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Worms": {
+                    "sample_count": 0,
+                    "detected_as_attack": 0,
+                    "missed_as_normal": 0,
+                    "detection_rate": null,
+                    "false_negative_rate": null,
+                    "fn_contribution_pct": 0.0,
+                    "is_low_sample": true,
+                    "note": "Zero occurrences in the 2,000-sample test partition."
+                }
+            },
+            "rankings": {
+                "highest_detection_rate": [
+                    "Analysis",
+                    "Backdoor",
+                    "Generic",
+                    "Reconnaissance",
+                    "Exploits",
+                    "DoS",
+                    "Shellcode",
+                    "Fuzzers"
+                ],
+                "lowest_detection_rate": [
+                    "Fuzzers",
+                    "Shellcode",
+                    "DoS",
+                    "Exploits",
+                    "Reconnaissance",
+                    "Generic",
+                    "Analysis",
+                    "Backdoor"
+                ],
+                "highest_false_negative_count": [
+                    "Fuzzers",
+                    "Exploits",
+                    "DoS",
+                    "Shellcode",
+                    "Generic",
+                    "Reconnaissance",
+                    "Analysis",
+                    "Backdoor"
+                ]
+            }
+        },
+        "ACO 20-Feature Ensemble": {
+            "total_attack_samples": 1101,
+            "total_attack_detected": 1062,
+            "total_attack_missed": 39,
+            "overall_attack_detection_rate": 0.9645776566757494,
+            "macro_average_category_recall": 0.9577772803097762,
+            "weighted_average_category_recall": 0.9645776566757494,
+            "category_metrics": {
+                "Normal": {
+                    "sample_count": 899,
+                    "correct_benign": 865,
+                    "false_positives_predicted_as_attack": 34,
+                    "false_positive_rate": 0.03781979977753059,
+                    "accuracy_on_benign": 0.9621802002224694,
+                    "is_attack": false
+                },
+                "Generic": {
+                    "sample_count": 465,
+                    "detected_as_attack": 464,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9978494623655914,
+                    "false_negative_rate": 0.002150537634408602,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.564102564102564
+                },
+                "Exploits": {
+                    "sample_count": 269,
+                    "detected_as_attack": 262,
+                    "missed_as_normal": 7,
+                    "detection_rate": 0.9739776951672863,
+                    "false_negative_rate": 0.026022304832713755,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 17.94871794871795
+                },
+                "Fuzzers": {
+                    "sample_count": 145,
+                    "detected_as_attack": 120,
+                    "missed_as_normal": 25,
+                    "detection_rate": 0.8275862068965517,
+                    "false_negative_rate": 0.1724137931034483,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 64.1025641025641
+                },
+                "DoS": {
+                    "sample_count": 96,
+                    "detected_as_attack": 92,
+                    "missed_as_normal": 4,
+                    "detection_rate": 0.9583333333333334,
+                    "false_negative_rate": 0.041666666666666664,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 10.256410256410255
+                },
+                "Reconnaissance": {
+                    "sample_count": 82,
+                    "detected_as_attack": 81,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9878048780487805,
+                    "false_negative_rate": 0.012195121951219513,
+                    "is_low_sample": false,
+                    "note": "Adequate sample size.",
+                    "fn_contribution_pct": 2.564102564102564
+                },
+                "Analysis": {
+                    "sample_count": 23,
+                    "detected_as_attack": 23,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Shellcode": {
+                    "sample_count": 12,
+                    "detected_as_attack": 11,
+                    "missed_as_normal": 1,
+                    "detection_rate": 0.9166666666666666,
+                    "false_negative_rate": 0.08333333333333333,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 2.564102564102564
+                },
+                "Backdoor": {
+                    "sample_count": 9,
+                    "detected_as_attack": 9,
+                    "missed_as_normal": 0,
+                    "detection_rate": 1.0,
+                    "false_negative_rate": 0.0,
+                    "is_low_sample": true,
+                    "note": "Low sample count (<30); interpret metric with caution.",
+                    "fn_contribution_pct": 0.0
+                },
+                "Worms": {
+                    "sample_count": 0,
+                    "detected_as_attack": 0,
+                    "missed_as_normal": 0,
+                    "detection_rate": null,
+                    "false_negative_rate": null,
+                    "fn_contribution_pct": 0.0,
+                    "is_low_sample": true,
+                    "note": "Zero occurrences in the 2,000-sample test partition."
+                }
+            },
+            "rankings": {
+                "highest_detection_rate": [
+                    "Analysis",
+                    "Backdoor",
+                    "Generic",
+                    "Reconnaissance",
+                    "Exploits",
+                    "DoS",
+                    "Shellcode",
+                    "Fuzzers"
+                ],
+                "lowest_detection_rate": [
+                    "Fuzzers",
+                    "Shellcode",
+                    "DoS",
+                    "Exploits",
+                    "Reconnaissance",
+                    "Generic",
+                    "Analysis",
+                    "Backdoor"
+                ],
+                "highest_false_negative_count": [
+                    "Fuzzers",
+                    "Exploits",
+                    "DoS",
+                    "Generic",
+                    "Reconnaissance",
+                    "Shellcode",
+                    "Analysis",
+                    "Backdoor"
+                ]
+            }
+        }
+    },
+    "comparison_table": [
+        {
+            "Model": "LightGBM",
+            "Category": "Normal (Benign)",
+            "Samples": 899,
+            "Detected": 875,
+            "Missed": 24,
+            "Detection_Rate_pct": 97.33,
+            "False_Negative_Rate_pct": 2.67,
+            "Precision_pct": "N/A (Benign)",
+            "F1_pct": "N/A (Benign)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Generic",
+            "Samples": 465,
+            "Detected": 464,
+            "Missed": 1,
+            "Detection_Rate_pct": 99.78,
+            "False_Negative_Rate_pct": 0.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Exploits",
+            "Samples": 269,
+            "Detected": 261,
+            "Missed": 8,
+            "Detection_Rate_pct": 97.03,
+            "False_Negative_Rate_pct": 2.97,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Fuzzers",
+            "Samples": 145,
+            "Detected": 123,
+            "Missed": 22,
+            "Detection_Rate_pct": 84.83,
+            "False_Negative_Rate_pct": 15.17,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "DoS",
+            "Samples": 96,
+            "Detected": 91,
+            "Missed": 5,
+            "Detection_Rate_pct": 94.79,
+            "False_Negative_Rate_pct": 5.21,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Reconnaissance",
+            "Samples": 82,
+            "Detected": 82,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Analysis",
+            "Samples": 23,
+            "Detected": 23,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Shellcode",
+            "Samples": 12,
+            "Detected": 10,
+            "Missed": 2,
+            "Detection_Rate_pct": 83.33,
+            "False_Negative_Rate_pct": 16.67,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "LightGBM",
+            "Category": "Backdoor",
+            "Samples": 9,
+            "Detected": 9,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Normal (Benign)",
+            "Samples": 899,
+            "Detected": 876,
+            "Missed": 23,
+            "Detection_Rate_pct": 97.44,
+            "False_Negative_Rate_pct": 2.56,
+            "Precision_pct": "N/A (Benign)",
+            "F1_pct": "N/A (Benign)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Generic",
+            "Samples": 465,
+            "Detected": 464,
+            "Missed": 1,
+            "Detection_Rate_pct": 99.78,
+            "False_Negative_Rate_pct": 0.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Exploits",
+            "Samples": 269,
+            "Detected": 259,
+            "Missed": 10,
+            "Detection_Rate_pct": 96.28,
+            "False_Negative_Rate_pct": 3.72,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Fuzzers",
+            "Samples": 145,
+            "Detected": 123,
+            "Missed": 22,
+            "Detection_Rate_pct": 84.83,
+            "False_Negative_Rate_pct": 15.17,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "DoS",
+            "Samples": 96,
+            "Detected": 92,
+            "Missed": 4,
+            "Detection_Rate_pct": 95.83,
+            "False_Negative_Rate_pct": 4.17,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Reconnaissance",
+            "Samples": 82,
+            "Detected": 81,
+            "Missed": 1,
+            "Detection_Rate_pct": 98.78,
+            "False_Negative_Rate_pct": 1.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Analysis",
+            "Samples": 23,
+            "Detected": 23,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Shellcode",
+            "Samples": 12,
+            "Detected": 9,
+            "Missed": 3,
+            "Detection_Rate_pct": 75.0,
+            "False_Negative_Rate_pct": 25.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "XGBoost",
+            "Category": "Backdoor",
+            "Samples": 9,
+            "Detected": 9,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Normal (Benign)",
+            "Samples": 899,
+            "Detected": 871,
+            "Missed": 28,
+            "Detection_Rate_pct": 96.89,
+            "False_Negative_Rate_pct": 3.11,
+            "Precision_pct": "N/A (Benign)",
+            "F1_pct": "N/A (Benign)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Generic",
+            "Samples": 465,
+            "Detected": 464,
+            "Missed": 1,
+            "Detection_Rate_pct": 99.78,
+            "False_Negative_Rate_pct": 0.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Exploits",
+            "Samples": 269,
+            "Detected": 260,
+            "Missed": 9,
+            "Detection_Rate_pct": 96.65,
+            "False_Negative_Rate_pct": 3.35,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Fuzzers",
+            "Samples": 145,
+            "Detected": 117,
+            "Missed": 28,
+            "Detection_Rate_pct": 80.69,
+            "False_Negative_Rate_pct": 19.31,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "DoS",
+            "Samples": 96,
+            "Detected": 92,
+            "Missed": 4,
+            "Detection_Rate_pct": 95.83,
+            "False_Negative_Rate_pct": 4.17,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Reconnaissance",
+            "Samples": 82,
+            "Detected": 81,
+            "Missed": 1,
+            "Detection_Rate_pct": 98.78,
+            "False_Negative_Rate_pct": 1.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Analysis",
+            "Samples": 23,
+            "Detected": 23,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Shellcode",
+            "Samples": 12,
+            "Detected": 10,
+            "Missed": 2,
+            "Detection_Rate_pct": 83.33,
+            "False_Negative_Rate_pct": 16.67,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "RF + XGBoost Soft Voting",
+            "Category": "Backdoor",
+            "Samples": 9,
+            "Detected": 9,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Normal (Benign)",
+            "Samples": 899,
+            "Detected": 865,
+            "Missed": 34,
+            "Detection_Rate_pct": 96.22,
+            "False_Negative_Rate_pct": 3.78,
+            "Precision_pct": "N/A (Benign)",
+            "F1_pct": "N/A (Benign)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Generic",
+            "Samples": 465,
+            "Detected": 464,
+            "Missed": 1,
+            "Detection_Rate_pct": 99.78,
+            "False_Negative_Rate_pct": 0.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Exploits",
+            "Samples": 269,
+            "Detected": 262,
+            "Missed": 7,
+            "Detection_Rate_pct": 97.4,
+            "False_Negative_Rate_pct": 2.6,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Fuzzers",
+            "Samples": 145,
+            "Detected": 120,
+            "Missed": 25,
+            "Detection_Rate_pct": 82.76,
+            "False_Negative_Rate_pct": 17.24,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "DoS",
+            "Samples": 96,
+            "Detected": 92,
+            "Missed": 4,
+            "Detection_Rate_pct": 95.83,
+            "False_Negative_Rate_pct": 4.17,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Reconnaissance",
+            "Samples": 82,
+            "Detected": 81,
+            "Missed": 1,
+            "Detection_Rate_pct": 98.78,
+            "False_Negative_Rate_pct": 1.22,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": false
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Analysis",
+            "Samples": 23,
+            "Detected": 23,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Shellcode",
+            "Samples": 12,
+            "Detected": 11,
+            "Missed": 1,
+            "Detection_Rate_pct": 91.67,
+            "False_Negative_Rate_pct": 8.33,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        },
+        {
+            "Model": "ACO 20-Feature Ensemble",
+            "Category": "Backdoor",
+            "Samples": 9,
+            "Detected": 9,
+            "Missed": 0,
+            "Detection_Rate_pct": 100.0,
+            "False_Negative_Rate_pct": 0.0,
+            "Precision_pct": "N/A (Binary IDS)",
+            "F1_pct": "N/A (Binary IDS)",
+            "Is_Low_Sample": true
+        }
+    ],
+    "scientific_disclaimers": [
+        "This post-hoc evaluation does not train or tune models on attack_cat labels.",
+        "Lower detection rates on certain categories (e.g., Fuzzers) reflect evasion properties and subtle traffic profiles rather than an inherent failure of the model architecture.",
+        "Category metrics do not imply physical causality."
+    ]
+}

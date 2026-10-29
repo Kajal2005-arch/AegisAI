@@ -1,0 +1,455 @@
+{
+  "total_features_candidate": 42,
+  "total_outer_folds": 5,
+  "selected_feature_count_summary": {
+    "mean": 15.8,
+    "std": 3.03315,
+    "min": 12.0,
+    "max": 20.0,
+    "ci_95": [
+      12.033847,
+      19.566153
+    ],
+    "ci_margin": 3.766153,
+    "t_critical": 2.7764,
+    "sample_size": 5
+  },
+  "jaccard_similarity_summary": {
+    "mean": 0.324139,
+    "std": 0.081984,
+    "min": 0.208333,
+    "max": 0.5,
+    "ci_95": [
+      0.265491,
+      0.382787
+    ],
+    "ci_margin": 0.058648,
+    "t_critical": 2.2622,
+    "sample_size": 10
+  },
+  "feature_selection_frequency": [
+    {
+      "feature_name": "swin",
+      "fold_count": 5,
+      "total_folds": 5,
+      "selection_frequency_percentage": 100.0,
+      "selection_fraction": "5/5"
+    },
+    {
+      "feature_name": "sttl",
+      "fold_count": 5,
+      "total_folds": 5,
+      "selection_frequency_percentage": 100.0,
+      "selection_fraction": "5/5"
+    },
+    {
+      "feature_name": "ct_dst_src_ltm",
+      "fold_count": 5,
+      "total_folds": 5,
+      "selection_frequency_percentage": 100.0,
+      "selection_fraction": "5/5"
+    },
+    {
+      "feature_name": "dwin",
+      "fold_count": 4,
+      "total_folds": 5,
+      "selection_frequency_percentage": 80.0,
+      "selection_fraction": "4/5"
+    },
+    {
+      "feature_name": "ct_state_ttl",
+      "fold_count": 4,
+      "total_folds": 5,
+      "selection_frequency_percentage": 80.0,
+      "selection_fraction": "4/5"
+    },
+    {
+      "feature_name": "state",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "smean",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "sbytes",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "response_body_len",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "rate",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "dload",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "ct_srv_src",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "ct_src_ltm",
+      "fold_count": 3,
+      "total_folds": 5,
+      "selection_frequency_percentage": 60.0,
+      "selection_fraction": "3/5"
+    },
+    {
+      "feature_name": "trans_depth",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "spkts",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "sjit",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "sinpkt",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "service",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "dur",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "dinpkt",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "ct_srv_dst",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "ct_src_dport_ltm",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "ct_ftp_cmd",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "ct_flw_http_mthd",
+      "fold_count": 2,
+      "total_folds": 5,
+      "selection_frequency_percentage": 40.0,
+      "selection_fraction": "2/5"
+    },
+    {
+      "feature_name": "stcpb",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "sloss",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "proto",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "is_sm_ips_ports",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "dttl",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "dmean",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "dloss",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "dbytes",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "ct_dst_sport_ltm",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "ct_dst_ltm",
+      "fold_count": 1,
+      "total_folds": 5,
+      "selection_frequency_percentage": 20.0,
+      "selection_fraction": "1/5"
+    },
+    {
+      "feature_name": "tcprtt",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "synack",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "sload",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "is_ftp_login",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "dtcpb",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "dpkts",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "djit",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    },
+    {
+      "feature_name": "ackdat",
+      "fold_count": 0,
+      "total_folds": 5,
+      "selection_frequency_percentage": 0.0,
+      "selection_fraction": "0/5"
+    }
+  ],
+  "pairwise_fold_jaccard_similarity": [
+    {
+      "fold_a": "fold_1",
+      "fold_b": "fold_2",
+      "features_a_count": 20,
+      "features_b_count": 14,
+      "intersection_count": 9,
+      "union_count": 25,
+      "jaccard_similarity": 0.36
+    },
+    {
+      "fold_a": "fold_1",
+      "fold_b": "fold_3",
+      "features_a_count": 20,
+      "features_b_count": 17,
+      "intersection_count": 10,
+      "union_count": 27,
+      "jaccard_similarity": 0.3704
+    },
+    {
+      "fold_a": "fold_1",
+      "fold_b": "fold_4",
+      "features_a_count": 20,
+      "features_b_count": 12,
+      "intersection_count": 7,
+      "union_count": 25,
+      "jaccard_similarity": 0.28
+    },
+    {
+      "fold_a": "fold_1",
+      "fold_b": "fold_5",
+      "features_a_count": 20,
+      "features_b_count": 16,
+      "intersection_count": 8,
+      "union_count": 28,
+      "jaccard_similarity": 0.2857
+    },
+    {
+      "fold_a": "fold_2",
+      "fold_b": "fold_3",
+      "features_a_count": 14,
+      "features_b_count": 17,
+      "intersection_count": 6,
+      "union_count": 25,
+      "jaccard_similarity": 0.24
+    },
+    {
+      "fold_a": "fold_2",
+      "fold_b": "fold_4",
+      "features_a_count": 14,
+      "features_b_count": 12,
+      "intersection_count": 6,
+      "union_count": 20,
+      "jaccard_similarity": 0.3
+    },
+    {
+      "fold_a": "fold_2",
+      "fold_b": "fold_5",
+      "features_a_count": 14,
+      "features_b_count": 16,
+      "intersection_count": 8,
+      "union_count": 22,
+      "jaccard_similarity": 0.3636
+    },
+    {
+      "fold_a": "fold_3",
+      "fold_b": "fold_4",
+      "features_a_count": 17,
+      "features_b_count": 12,
+      "intersection_count": 5,
+      "union_count": 24,
+      "jaccard_similarity": 0.2083
+    },
+    {
+      "fold_a": "fold_3",
+      "fold_b": "fold_5",
+      "features_a_count": 17,
+      "features_b_count": 16,
+      "intersection_count": 11,
+      "union_count": 22,
+      "jaccard_similarity": 0.5
+    },
+    {
+      "fold_a": "fold_4",
+      "fold_b": "fold_5",
+      "features_a_count": 12,
+      "features_b_count": 16,
+      "intersection_count": 7,
+      "union_count": 21,
+      "jaccard_similarity": 0.3333
+    }
+  ],
+  "jaccard_5x5_matrix": [
+    [
+      1.0,
+      0.36,
+      0.37037037037037035,
+      0.28,
+      0.2857142857142857
+    ],
+    [
+      0.36,
+      1.0,
+      0.24,
+      0.3,
+      0.36363636363636365
+    ],
+    [
+      0.37037037037037035,
+      0.24,
+      1.0,
+      0.20833333333333334,
+      0.5
+    ],
+    [
+      0.28,
+      0.3,
+      0.20833333333333334,
+      1.0,
+      0.3333333333333333
+    ],
+    [
+      0.2857142857142857,
+      0.36363636363636365,
+      0.5,
+      0.3333333333333333,
+      1.0
+    ]
+  ]
+}
